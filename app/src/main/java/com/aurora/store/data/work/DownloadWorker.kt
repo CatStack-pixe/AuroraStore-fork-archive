@@ -447,17 +447,15 @@ class DownloadWorker @AssistedInject constructor(
                             else -> exception.message?.takeIf { it.isNotBlank() }
                                 ?: context.getString(R.string.download_failed)
                         }
-                        notifyStatus(
-                            status = DownloadStatus.FAILED,
-                            message = userMessage
-                        )
-                        AuroraApp.events.send(
-                            InstallerEvent.Failed(
-                                packageName = download.packageName,
-                                error = userMessage,
-                                extra = exception.stackTraceToString()
+                        if (notifyStatus(DownloadStatus.FAILED, message = userMessage)) {
+                            AuroraApp.events.send(
+                                InstallerEvent.Failed(
+                                    packageName = download.packageName,
+                                    error = userMessage,
+                                    extra = exception.stackTraceToString()
+                                )
                             )
-                        )
+                        }
                     }
                 }
             }
@@ -977,8 +975,12 @@ class DownloadWorker @AssistedInject constructor(
             status
         )
         if (changed == 0) {
-            if (status == DownloadStatus.CANCELLED) {
-                notificationManager.cancel(download.packageName.hashCode())
+            // A bulk cancellation can win between the completion notice and installation.
+            val current = runCatching { downloadDao.getDownload(download.packageName) }.getOrNull()
+            if (current?.versionCode == download.versionCode &&
+                current.status == DownloadStatus.CANCELLED
+            ) {
+                NotificationUtil.clearAppNotification(context, download.packageName)
             }
             return false
         }
