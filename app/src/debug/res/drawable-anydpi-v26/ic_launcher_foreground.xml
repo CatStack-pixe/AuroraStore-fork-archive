@@ -3,7 +3,7 @@
   ~ SPDX-FileCopyrightText: 2026 Aurora OSS
   ~ SPDX-License-Identifier: GPL-3.0-or-later
   -->
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@drawable/ic_logo" />
-    <item android:drawable="@drawable/ic_launcher_foreground_chromelikefilter" />
-</layer-list>
+<!-- Center the 72-unit logo inside the 108-unit adaptive icon canvas. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_logo_alt"
+    android:inset="16.6667%" />
