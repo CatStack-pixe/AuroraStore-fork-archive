@@ -158,6 +158,7 @@ class DownloadWorker @AssistedInject constructor(
         // Fetch required data for download
         try {
             download = downloadDao.getDownload(inputData.getString(DownloadHelper.PACKAGE_NAME)!!)
+            if (download.status == DownloadStatus.CANCELLED) return Result.success()
             deliveryClient = playClientFor(download.packageName)
         } catch (exception: Exception) {
             return onFailure(exception)
@@ -190,7 +191,7 @@ class DownloadWorker @AssistedInject constructor(
         // Resolve download URLs if the file list is empty. Surface any gplayapi error
         // (e.g. AppNotPurchased, AppNotSupported, AppRemoved) as the failure cause so
         // the user sees the real reason instead of a generic "files not available".
-        notifyStatus(DownloadStatus.PURCHASING)
+        if (!notifyStatus(DownloadStatus.PURCHASING)) return Result.success()
         try {
             download.fileList = download.fileList.ifEmpty {
                 resolveFiles(download.packageName, download.versionCode, download.offerType)
@@ -323,7 +324,7 @@ class DownloadWorker @AssistedInject constructor(
 
         // Verify downloaded files (skipping any already verified during the download pass)
         try {
-            notifyStatus(DownloadStatus.VERIFYING)
+            if (!notifyStatus(DownloadStatus.VERIFYING)) return Result.success()
             files.forEach { file ->
                 val path = PathUtil.getLocalFile(context, file, download).absolutePath
                 if (path !in verifiedFiles) require(verifyFile(file))
@@ -344,7 +345,7 @@ class DownloadWorker @AssistedInject constructor(
         }
 
         Log.i(TAG, "Finished downloading & verifying ${download.packageName}")
-        notifyStatus(DownloadStatus.COMPLETED)
+        if (!notifyStatus(DownloadStatus.COMPLETED)) return Result.success()
 
         return onSuccess()
     }
@@ -355,7 +356,9 @@ class DownloadWorker @AssistedInject constructor(
                 // Update the ongoing foreground notification to reflect the install phase,
                 // so the user sees a clean "Downloading -> Installing" progression instead of
                 // a stale download bar lingering at 100%.
-                notifyStatus(DownloadStatus.INSTALLING, isProgress = true)
+                if (!notifyStatus(DownloadStatus.INSTALLING, isProgress = true)) {
+                    return@withContext Result.success()
+                }
                 appInstaller.getPreferredInstaller(notifyOnFallback = true).install(download)
                 Result.success()
             } catch (exception: Exception) {
@@ -960,16 +963,26 @@ class DownloadWorker @AssistedInject constructor(
 
     /**
      * Notifies the user of the current status of the download.
-     * @param status Current [DownloadStatus]
+     * @return false if a cancellation or replacement superseded this worker.
      */
     private suspend fun notifyStatus(
         status: DownloadStatus,
         isProgress: Boolean = false,
         message: String? = null
-    ) {
-        // Update status in database
+    ): Boolean {
+        val changed = downloadDao.updateStatusIfCurrent(
+            download.packageName,
+            download.versionCode,
+            download.status,
+            status
+        )
+        if (changed == 0) {
+            if (status == DownloadStatus.CANCELLED) {
+                notificationManager.cancel(download.packageName.hashCode())
+            }
+            return false
+        }
         download.status = status
-        downloadDao.updateStatus(download.packageName, status)
 
         when (status) {
             // Internal phases the user doesn't need a separate notification for: the ongoing
@@ -980,7 +993,7 @@ class DownloadWorker @AssistedInject constructor(
             DownloadStatus.VERIFYING,
             DownloadStatus.CANCELLED -> {
                 notificationManager.cancel(download.packageName.hashCode())
-                return
+                return true
             }
 
             DownloadStatus.COMPLETED -> {
@@ -999,7 +1012,7 @@ class DownloadWorker @AssistedInject constructor(
                 )
                 if (!needsUserAction) {
                     notificationManager.cancel(download.packageName.hashCode())
-                    return
+                    return true
                 }
             }
 
@@ -1008,7 +1021,7 @@ class DownloadWorker @AssistedInject constructor(
 
         // Skip detailed progress refreshes when the user has hidden progress; the minimal
         // foreground notification posted via getForegroundInfo keeps the download alive.
-        if (isProgress && !showProgress) return
+        if (isProgress && !showProgress) return true
 
         val notification = NotificationUtil.getDownloadNotification(
             context,
@@ -1026,6 +1039,7 @@ class DownloadWorker @AssistedInject constructor(
         if (status == DownloadStatus.FAILED) {
             NotificationUtil.refreshGroupSummaries(context)
         }
+        return true
     }
 
     /**
