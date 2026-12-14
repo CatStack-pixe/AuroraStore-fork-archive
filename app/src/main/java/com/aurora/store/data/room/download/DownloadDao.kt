@@ -25,6 +25,29 @@ interface DownloadDao {
     @Query("UPDATE download SET downloadStatus=:downloadStatus WHERE packageName=:packageName")
     suspend fun updateStatus(packageName: String, downloadStatus: DownloadStatus)
 
+    // A worker or startup check must not overwrite a concurrent cancel or a newer version.
+    @Query(
+        """
+        UPDATE download SET downloadStatus = :next
+        WHERE packageName = :packageName AND versionCode = :versionCode
+          AND downloadStatus = :expected
+        """
+    )
+    suspend fun updateStatusIfCurrent(
+        packageName: String,
+        versionCode: Long,
+        expected: DownloadStatus,
+        next: DownloadStatus
+    ): Int
+
+    @Query(
+        """
+        UPDATE download SET downloadStatus = 'CANCELLED'
+        WHERE downloadStatus IN (:statuses) AND (:updatesOnly = 0 OR isInstalled = 1)
+        """
+    )
+    suspend fun cancelDownloads(statuses: List<DownloadStatus>, updatesOnly: Boolean)
+
     @Query("UPDATE download SET fileList=:fileList WHERE packageName=:packageName")
     suspend fun updateFiles(packageName: String, fileList: List<AppFile>)
 

@@ -25,8 +25,8 @@ jobs:
           java-version: '21'
           cache: gradle
 
-      - name: Build Vanilla Debug
-        run: ./gradlew --no-daemon :app:assembleVanillaDebug
+      - name: Test and build Vanilla Debug
+        run: ./gradlew --no-daemon :app:testVanillaDebugUnitTest :app:assembleVanillaDebug
 
       - name: Verify APK and record checksum
         working-directory: app/build/outputs/apk/vanilla/debug

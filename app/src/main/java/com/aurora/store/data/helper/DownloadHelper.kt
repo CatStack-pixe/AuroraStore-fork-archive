@@ -16,6 +16,7 @@ import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.OutOfQuotaPolicy
+import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.WorkRequest
 import com.aurora.extensions.TAG
@@ -61,6 +62,21 @@ class DownloadHelper @Inject constructor(
         private const val DOWNLOAD_APP = "DOWNLOAD_APP"
         private const val DOWNLOAD_UPDATE = "DOWNLOAD_UPDATE"
         private const val VERSION_CODE = "VERSION_CODE"
+
+        internal val cancellableStatuses = DownloadStatus.processing.toList() +
+            listOf(DownloadStatus.QUEUED, DownloadStatus.COMPLETED)
+
+        internal fun cancellationTag(updatesOnly: Boolean) =
+            if (updatesOnly) DOWNLOAD_UPDATE else DOWNLOAD_WORKER
+
+        private fun workName(download: Download) =
+            "$DOWNLOAD_WORKER/${download.packageName}/${download.versionCode}"
+
+        // Queued rows may have no worker yet. An empty history is only stale mid-transfer.
+        internal inline fun isOrphaned(
+            status: DownloadStatus,
+            workStates: () -> List<WorkInfo.State>?
+        ): Boolean = status in DownloadStatus.processing && workStates()?.all { it.isFinished } == true
     }
 
     // Single stable StateFlow shared across consumers. Previously a `get()` accessor that
@@ -104,12 +120,12 @@ class DownloadHelper @Inject constructor(
     }
 
     /**
-     * Removes failed download from the queue and starts observing for newly enqueued apps.
+     * Reconciles interrupted work before the queue starts scheduling downloads.
      */
     fun init() {
         AuroraApp.scope.launch {
             val downloads = downloadDao.downloads().firstOrNull() ?: emptyList()
-            cancelFailedDownloads(downloads)
+            failOrphanedDownloads(downloads)
             finalizeStaleSelfUpdate(downloads)
             recoverStalledInstalls(downloads)
         }.invokeOnCompletion {
@@ -392,30 +408,27 @@ class DownloadHelper @Inject constructor(
      * @param updatesOnly Whether to cancel only updates, defaults to false
      */
     suspend fun cancelAll(updatesOnly: Boolean = false) {
-        // Cancel queued/completed downloads first to avoid triggering re-download and to give
-        // the user immediate feedback for items that already finished downloading. The actual
-        // OS-level install for COMPLETED entries is wrapped in NonCancellable inside the
-        // worker and cannot be aborted — if it succeeds, the update row is removed via
-        // InstallerEvent.Installed; if it fails, the user can re-trigger an update.
-        val cancellableStatuses = setOf(DownloadStatus.QUEUED, DownloadStatus.COMPLETED)
-        downloadDao.downloads().firstOrNull()
-            ?.filter { it.status in cancellableStatuses }
-            ?.filter { if (updatesOnly) it.isInstalled else true }
-            ?.forEach {
-                downloadDao.updateStatus(it.packageName, DownloadStatus.CANCELLED)
-            }
-
-        WorkManager.getInstance(context)
-            .cancelAllWorkByTag(if (updatesOnly) DOWNLOAD_UPDATE else DOWNLOAD_APP)
+        // Persist the whole batch before stopping workers. Backed-off work may never get
+        // a cancellation callback, and observers must not start the next queued item.
+        downloadDao.cancelDownloads(cancellableStatuses, updatesOnly)
+        WorkManager.getInstance(context).cancelAllWorkByTag(cancellationTag(updatesOnly))
     }
 
-    private suspend fun cancelFailedDownloads(downloadList: List<Download>) {
+    private suspend fun failOrphanedDownloads(downloadList: List<Download>) {
         val workManager = WorkManager.getInstance(context)
-
-        downloadList.filter { it.isRunning }.forEach {
-            workManager.getWorkInfosByTagFlow("$PACKAGE_NAME:${it.packageName}").firstOrNull()
-                ?.all { workInfo -> workInfo.state.isFinished }
-                ?.run { downloadDao.updateStatus(it.packageName, DownloadStatus.FAILED) }
+        for (download in downloadList) {
+            val orphaned = isOrphaned(download.status) {
+                workManager.getWorkInfosForUniqueWorkFlow(workName(download))
+                    .firstOrNull()?.map { it.state }
+            }
+            if (orphaned) {
+                downloadDao.updateStatusIfCurrent(
+                    download.packageName,
+                    download.versionCode,
+                    download.status,
+                    DownloadStatus.FAILED
+                )
+            }
         }
     }
 
@@ -449,7 +462,7 @@ class DownloadHelper @Inject constructor(
         // Ensure all app downloads are unique to preserve individual records
         WorkManager.getInstance(context)
             .enqueueUniqueWork(
-                "$DOWNLOAD_WORKER/${download.packageName}/${download.versionCode}",
+                workName(download),
                 ExistingWorkPolicy.KEEP,
                 work
             )
