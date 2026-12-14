@@ -3,14 +3,9 @@
     <string name="title_about">על אודות</string>
     <string name="details_think_this_app">מה דעתך על היישום הזה\?</string>
     <string name="about_telegram">טלגרם</string>
-    <string name="about_paypal_summary">תרומה דרך פייפאל</string>
-    <string name="about_paypal">פייפאל</string>
-    <string name="about_libera">‏Liberapay</string>
     <string name="about_gitlab">‏GitLab</string>
     <string name="about_fdroid_summary">הורדת Aurora Store דרך F-Droid.</string>
     <string name="about_fdroid">‏F-Droid</string>
-    <string name="about_bitcoin_btc_summary">תרומה דרך ביטקוין (BTC)</string>
-    <string name="about_bitcoin_btc">ביטקוין</string>
     <string name="title_games">משחקים</string>
     <string name="title_apps_games">היישומים והמשחקים שלי</string>
     <string name="title_account_manager">חשבונות</string>
@@ -58,12 +53,7 @@
     <string name="action_blacklist_add">הוספה לרשימה השחורה</string>
     <string name="action_blacklist">רשימה שחורה</string>
     <string name="about_telegram_summary">הצטרף לקבוצת Aurora Support לדיונים או הצעות.</string>
-    <string name="about_libera_summary">תמיכה ב-Liberapay</string>
     <string name="about_gitlab_summary">השג את קוד המקור של Aurora Store מ-Aurora OSS ב-GitLab.</string>
-    <string name="about_bitcoin_eth_summary">תרומה דרך אתריום (ETH)</string>
-    <string name="about_bitcoin_eth">אתריום</string>
-    <string name="about_bitcoin_bch_summary">תרומה דרך ביטקוין קאש (BCH)</string>
-    <string name="about_bitcoin_bch">ביטקוין קאש</string>
     <string name="action_ok">אישור</string>
     <string name="action_pending">בהמתנה</string>
     <string name="details_no_permission">ללא הרשאות</string>
@@ -121,7 +111,6 @@
     <string name="menu_disclaimer">כתב ויתור</string>
     <string name="tab_for_you">בשבילך</string>
     <string name="tab_trending">יישומים טרנדיים</string>
-    <string name="about_bhim_summary">תרומה דרך UPI</string>
     <string name="action_disable">השבתה</string>
     <string name="details_privacy">פרטיות</string>
     <string name="action_share">שיתוף</string>
@@ -283,7 +272,6 @@
     <string name="onboarding_permission_notifications_desc">שלח התראות לגבי מצב ההתקנה</string>
     <string name="android_market_desc">החנות של אנדרואיד הייתה חנות אונליין שמציעה אפליקציות שעוצבו למכשירי אנדרואיד, עד 2017.</string>
     <string name="about_xda_summary">הצג את העמוד של Aurora Store בפורום XDA לשוחח ולהציע הצעות.</string>
-    <string name="about_bhim">BHIM - UPI</string>
     <string name="permissions_denied">ההרשאות הנדרשות נדחו. אנא אשר אותן בשביל המשך הפעולה</string>
     <string name="access_denied_using_vpn">הגישה נדחתה! האם נעשה שימוש ב־VPN או ב־Tor?</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> ו <xliff:g id="app_two_name">%2$s</xliff:g></string>
@@ -398,7 +386,6 @@
     <string name="microg_privacy_policy">קריאת מדיניות הפרטיות של microG</string>
     <string name="microg_license_agreement">קריאת רישיון השימוש וההסכם של microG</string>
     <string name="microg_website">ביקור באתר הפרויקט של microG</string>
-    <string name="made_with_love">נוצר עם <xliff:g id="heart_emoji">%1$s</xliff:g> בהודו</string>
     <string name="toast_black_import_failed">הייבוא של רשימת החסימה נכשל!</string>
     <string name="toast_black_export_failed">הייצוא של רשימת החסימה נכשל!</string>
     <string name="toast_black_import_success">רשימת החסימה יובאה!</string>

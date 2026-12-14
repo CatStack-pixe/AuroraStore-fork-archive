@@ -32,8 +32,6 @@
     <string name="device_miui_extra">D\'otramiente, pues escoyer l\'instalador nativu mas nun vas poder instalar APKs en paquetes, polo que tu decides.</string>
     <string name="filter_review_positive">Reseña positiva</string>
     <string name="about_xda">Foros de XDA</string>
-    <string name="about_bhim_summary">Dona per UPI</string>
-    <string name="about_bitcoin_btc_summary">Dona per Bitcoin (BTC)</string>
     <string name="action_update">Anovar</string>
     <string name="action_update_all">Anovar too</string>
     <string name="details_beta_available">¿Quies xunite al programa Beta?</string>
@@ -60,19 +58,16 @@
     <string name="onboarding_permission_esa_desc">Pa guardar los ficheros d\'espansión d\'APK (OBBs) p\'aplicaciones y xuegos grandes.</string>
     <string name="action_logout">Zarrar la sesión</string>
     <string name="toast_rated_success">Rated, it may take a while to show</string>
-    <string name="about_paypal">Paypal</string>
     <string name="account_logout">Zarru de la sesión d\'Aurora</string>
     <string name="installer_service_available">Los servicios d\'Aurora tán disponibles y yá se puen instalar.</string>
     <string name="purchase_invalid">Nun se compró l\'aplicación</string>
     <string name="action_next">Siguiente</string>
-    <string name="about_libera_summary">Conviértite en mecenes en Liberapay</string>
     <string name="action_filter_apply">Aplicar</string>
     <string name="title_updates">Anovamientos</string>
     <string name="about_gitlab_summary">Consigui\'l códigu fonte d\'Aurora Store dende\'l depósitu d\'Aurora OSS en GitLab.</string>
     <string name="action_clear">Borrar</string>
     <string name="pref_install_mode_native">Instalador nativu (obsoletu)</string>
     <string name="account_anonymous">Cuenta anónima</string>
-    <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="action_close">Zarrar</string>
     <string name="action_filter_gsf_dependent_apps">GSF</string>
     <string name="download_speed_estimating">Estimando</string>
@@ -86,11 +81,9 @@
     <string name="action_filter_apps_with_ads">Aplicaciones con anuncios</string>
     <string name="action_filter_downloads">Descargues</string>
     <string name="installer_status_failure_conflict">Esiste un paquete en conflictu</string>
-    <string name="about_bitcoin_eth">Ethereum</string>
     <string name="action_copy">Copiar</string>
     <string name="download_failed">La descarga falló</string>
     <string name="exodus_view_report">Ver l\'informe</string>
-    <string name="about_paypal_summary">Dona per PayPal</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="details_ratings">Valoración y reseñes</string>
     <string name="action_filter">Peñeres</string>
@@ -98,8 +91,6 @@
     <string name="action_disable">Desactivar</string>
     <string name="action_export">Esportar</string>
     <string name="details_permission">Permisos</string>
-    <string name="about_bitcoin_bch_summary">Dona per Bitcoin Cash (BCH)</string>
-    <string name="about_bhim">BHIM - UPI</string>
     <string name="account_google">Google</string>
     <string name="action_back">Atrás</string>
     <string name="action_open">Abrir</string>
@@ -108,7 +99,6 @@
     <string name="tab_trending">En tendencia</string>
     <string name="download_force_clear_all">Forciar el borráu de too</string>
     <string name="action_leave">Colar</string>
-    <string name="about_bitcoin_btc">Bitcoin</string>
     <string name="toast_export_failed">Nun se pudo esportar la configuración del preséu</string>
     <string name="action_install">Instalar</string>
     <string name="toast_anonymous_restriction">Nun ta disponible nes cuentes anónimes</string>
@@ -119,8 +109,6 @@
     <string name="details_beta_description">You will see new features and bugs before the public does. Give your feedback to developers to help them improve.</string>
     <string name="details_beta_delay">El rexistru pue tardar un tiempu mas pues comprobar dempués l\'estáu.</string>
     <string name="details_changelog">Rexistru de cambeos</string>
-    <string name="about_bitcoin_eth_summary">Dona per Ethereum (ETH)</string>
-    <string name="about_libera">Liberapay</string>
     <string name="action_filter_paid_apps">De pagu</string>
     <string name="action_grant">Conceder</string>
     <string name="about_xda_summary">Visita\'l filu d\'Aurora Store en XDA p\'aldericar o consiguir suxerencies.</string>
@@ -283,7 +271,6 @@
     <string name="pref_updates_auto_notify">Check &amp; notify for available updates</string>
     <string name="google_play_store_desc">Google Play, tamién conocíu como la tienda Google Play (antiguamente Android Market).</string>
     <string name="privacy_policy_subtitle">Conoz cómo Aurora Store usa los tos datos</string>
-    <string name="made_with_love">Fechu con <xliff:g id="heart_emoji">%1$s</xliff:g> n\'India</string>
     <string name="about_aurora_store_summary">Aurora Store permítete buscar y baxar aplicaciones de la tienda oficial de Google Play. Pues consultar les descripciones de les aplicaciones, los anovamientos, les caputres de pantalla, los comentarios d\'otros usuarios y baxar los APKs direutamente de la tienda al preséu. Pa usar Aurora Store precises tener una cuenta de Google Play y aniciar la sesión nella cuando abras l\'aplicación per primer vegada y la configures.\n\nA diferencia de les tiendes d\'aplicaciones tradicionales, Aurora Store nun contién, llicencia nin distribúi aplicaciones. Tol conteníu que l\'aplicación amuesa provién direutamente de Google Play, quitante les opciones de configuración. Aurora Store funciona como una puerta o un restolador, permítete aniciar la sesión na to cuenta de Google Play y atopar aplicaciones nesta tienda.\n\nDecátate que Aurora Store nun coopera nin ta aprobada, patrocinada, afiliada, nin tien autorización o conexón con Google, Google Play, cualesquier aplicación baxada pente Aurora Store o cualesquier desendolcador.</string>
     <string name="action_logout_confirmation_message">¿De xuru que quies zarrar la sesión?</string>
     <string name="force_restart_title">Restart Aurora Store</string>

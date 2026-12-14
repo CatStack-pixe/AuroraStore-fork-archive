@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="about_bitcoin_btc">Bitcoin</string>
     <string name="action_install">Įdiegti</string>
-    <string name="about_bhim_summary">Paaukoti per UPI</string>
-    <string name="about_bhim">BHIM - UPI</string>
-    <string name="about_bitcoin_bch_summary">Paaukoti per Bitcoin Cash (BCH)</string>
-    <string name="about_bitcoin_btc_summary">Paaukoti per Bitcoin (BTC)</string>
-    <string name="about_bitcoin_eth_summary">Paaukoti per Ethereum (ETH)</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_telegram">Telegram</string>
@@ -58,15 +52,11 @@
     <string name="toast_clipboard_copied">Nukopijuota į iškarpinę</string>
     <string name="toast_permission_granted">Leidimas suteiktas</string>
     <string name="toast_manual_unavailable">Jūsų užklaustas versijos kodas yra neprieinamas.</string>
-    <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_libera">Liberapay</string>
-    <string name="about_paypal">PayPal</string>
     <string name="toast_aas_token_failed">Nepavyko sugeneruoti AAS prieigos rakto</string>
     <string name="toast_export_success">Įrenginio konfigūracija eksportuota</string>
     <string name="toast_export_failed">Nepavyko eksportuoti įrenginio konfigūracijos</string>
     <string name="app_updater_service_notif_title">Foninis programėlių atsisiuntimas</string>
     <string name="app_updater_service_notif_text">Įgalina foninį programėlių atsisiuntimą</string>
-    <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="action_close">Užverti</string>
     <string name="action_copy">Kopijuoti</string>
     <string name="action_copy_link">Kopijuoti nuorodą</string>
@@ -100,7 +90,6 @@
     <string name="title_apps_games">Mano programėlės ir žaidimai</string>
     <string name="toast_manual_available">Sveikiname, jūsų užklaustas versijos kodas yra prieinamas, atsisiunčiama.</string>
     <string name="title_library">Biblioteka</string>
-    <string name="about_paypal_summary">Paaukoti per „PayPal“</string>
     <string name="account_login_using">Prisijungti naudojant</string>
     <string name="action_blacklist">Juodasis sąrašas</string>
     <string name="action_blacklist_add">Pridėti į juodąjį sąrašą</string>
@@ -135,7 +124,6 @@
     <string name="pref_install_mode_services">Aurora tarnybos (pasenusios)</string>
     <string name="tab_trending">Populiarėjančios</string>
     <string name="about_fdroid_summary">Gauti Aurora Store per F-Droid.</string>
-    <string name="about_libera_summary">Tapti rėmėju naudojant Liberapay</string>
     <string name="about_xda">XDA forumai</string>
     <string name="action_filter">Filtrai</string>
     <string name="action_search">Ieškoti</string>

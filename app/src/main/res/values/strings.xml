@@ -12,22 +12,10 @@
     <string name="download_speed_mb" translatable="false">%1$s MB/s</string>
     <string name="about_wiki_title">Wiki</string>
     <string name="about_wiki_summary">Find answers to frequently asked questions (F.A.Q.), troubleshooting steps and more</string>
-    <string name="about_bhim">"BHIM - UPI"</string>
-    <string name="about_bhim_summary">"Donate via UPI"</string>
-    <string name="about_bitcoin_bch">"Bitcoin Cash"</string>
-    <string name="about_bitcoin_bch_summary">"Donate via Bitcoin Cash (BCH)"</string>
-    <string name="about_bitcoin_btc">"Bitcoin"</string>
-    <string name="about_bitcoin_btc_summary">"Donate via Bitcoin (BTC)"</string>
-    <string name="about_bitcoin_eth">"Ethereum"</string>
-    <string name="about_bitcoin_eth_summary">"Donate via Ethereum (ETH)"</string>
     <string name="about_fdroid">"F-Droid"</string>
     <string name="about_fdroid_summary">"Get the Aurora Store via F-Droid."</string>
     <string name="about_gitlab">"GitLab"</string>
     <string name="about_gitlab_summary">"Get the Aurora Store source code from Aurora OSS on GitLab."</string>
-    <string name="about_libera">"Liberapay"</string>
-    <string name="about_libera_summary">"Become a patron on Liberapay"</string>
-    <string name="about_paypal">PayPal</string>
-    <string name="about_paypal_summary">"Donate via PayPal"</string>
     <string name="about_telegram">"Telegram"</string>
     <string name="about_telegram_summary">"Join the Aurora Support group for discussions or suggestions."</string>
     <string name="about_xda">"XDA Forums"</string>
@@ -557,7 +545,6 @@
     <string name="disclaimer_subtitle">Accountability and responsibility</string>
 
     <!-- AboutFragment -->
-    <string name="made_with_love">Made with <xliff:g id="heart_emoji">%1$s</xliff:g> in India</string>
     <string name="version" translatable="false">v<xliff:g id="version_name">%1$s</xliff:g> (<xliff:g id="version_code">%2$d</xliff:g>)</string>
     <string name="about_aurora_store_title">About Aurora Store</string>
     <string name="about_aurora_store_subtitle">Learn more about Aurora Store</string>

@@ -199,22 +199,10 @@
     <string name="about_xda">XDA Forums</string>
     <string name="about_telegram_summary">Připojte se ke skupině Aurora Support, kde můžete diskutovat nebo podávat návrhy.</string>
     <string name="about_telegram">Telegram</string>
-    <string name="about_paypal_summary">Přispějte prostřednictvím PayPal</string>
-    <string name="about_paypal">PayPal</string>
-    <string name="about_libera_summary">Staňte se patronem na Liberapay</string>
-    <string name="about_libera">Liberapay</string>
     <string name="about_gitlab_summary">Získejte zdrojový kód Obchodu Aurora z Aurora OSS na GitLabu.</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">Získejte Obchod Aurora prostřednictvím služby F-Droid.</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Přispějte prostřednictvím Etherea (ETH)</string>
-    <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Přispějte prostřednictvím Bitcoinu (BTC)</string>
-    <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Přispějte prostřednictvím Bitcoin Cash (BCH)</string>
-    <string name="about_bitcoin_bch">Bitcoin Cash</string>
-    <string name="about_bhim_summary">Přispějte prostřednictvím UPI</string>
-    <string name="about_bhim">BHIM - UPI</string>
     <string name="dialog_desc_native_split">Přes nativní instalátor nelze instalovat zabalené (rozdělené) aplikace. Změňte typ instalátoru na Relační, Služby nebo Root.</string>
     <string name="toast_aas_token_failed">Nepodařilo se vygenerovat token AAS</string>
     <string name="toast_rated_failed">Nelze odeslat hodnocení</string>
@@ -382,7 +370,6 @@
     <string name="authentication_required_title">Vyžadováno ověření</string>
     <string name="authentication_required_unarchive">Pro vyjmutí této aplikace z archivu se prosím přihlaste do svého účtu Google Play!</string>
     <string name="checking_updates">Kontrola aktualizací</string>
-    <string name="made_with_love">Vytvořeno s <xliff:g id="heart_emoji">%1$s</xliff:g> v Indii</string>
     <string name="default_spoof">Výchozí</string>
     <string name="available_spoof">Dostupné</string>
     <string name="action_remove_all">Odstranit vše</string>

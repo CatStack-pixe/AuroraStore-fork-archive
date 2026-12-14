@@ -1,29 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="about_bitcoin_bch">Të holla Bitcoin</string>
-    <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_btc_summary">Dhuroni përmes Bitcoin (BTC)</string>
-    <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_eth_summary">Dhuroni përmes Ethereum (ETH)</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_fdroid_summary">Merreni Aurora Store-in përmes F-Droid-it.</string>
     <string name="about_gitlab">GitLab</string>
-    <string name="about_libera">Liberapay</string>
-    <string name="about_libera_summary">Bëhuni një bamirës në Liberapay</string>
-    <string name="about_paypal">PayPal</string>
-    <string name="about_paypal_summary">Dhuroni përmes PayPal-it</string>
     <string name="about_telegram">Telegram</string>
     <string name="about_telegram_summary">Bëhuni pjesë e grupit të Asistencës për Aurora-n, për diskutime ose sugjerime.</string>
     <string name="about_xda">Forume XDA</string>
     <string name="about_gitlab_summary">Merrni kodin burim të Aurora Store-it prej Aurora OSS në GitLab.</string>
-    <string name="about_bhim_summary">Dhuroni përmes UPI-t</string>
-    <string name="about_bitcoin_bch_summary">Dhuroni përmes Bitcoin Cash (BCH)</string>
     <string name="details_description">Përshkrim</string>
     <string name="details_dev_website">Sajt</string>
     <string name="details_dev_address">Adresë</string>
     <string name="details_dev_email">Email</string>
     <string name="details_dev_profile">Profil zhvilluesi</string>
-    <string name="about_bhim">BHIM - UPI</string>
     <string name="about_xda_summary">Për diskutime dhe sugjerime, shihni rrjedhën Aurora Store XDA.</string>
     <string name="details_beta_available">Të merret pjesë te programi beta?</string>
     <string name="tab_for_you">Për ju</string>
@@ -375,7 +363,6 @@
     <string name="add_dispenser_hint">URL distributori</string>
     <string name="pref_dispenser_summary">Shihni dhe administroni distributorë token-ësh për hyrje anonime</string>
     <string name="no_dispensers_available">S’ka distributorë</string>
-    <string name="made_with_love">Krijuar me <xliff:g id="heart_emoji">%1$s</xliff:g> në Indi</string>
     <string name="add_dispenser_title">Shtoni distributor</string>
     <string name="add_dispenser_summary">Shtoni te Aurora Store një distributor token-ësh. Distributorët e token-ëve i furnizojnë Aurora Store-it kredenciale llogarie për hyrje anonime.</string>
     <string name="default_spoof">Parazgjedhje</string>

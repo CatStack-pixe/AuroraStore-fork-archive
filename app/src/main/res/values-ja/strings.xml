@@ -9,22 +9,10 @@
     <string name="about_xda">XDA Forums</string>
     <string name="about_telegram_summary">Aurora のサポートグループに参加して、議論や提案をしましょう</string>
     <string name="about_telegram">Telegram</string>
-    <string name="about_paypal_summary">PayPal で寄付する</string>
-    <string name="about_paypal">PayPal</string>
-    <string name="about_libera_summary">Liberapay でパートナーになる</string>
-    <string name="about_libera">Liberapay</string>
     <string name="about_gitlab_summary">Aurora Store のソースコードは GitLab の Aurora OSS から取得できます</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">Aurora Store は F-Droid で入手できます</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Ethereum (ETH) で寄付する</string>
-    <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Bitcoin (BTC) で寄付する</string>
-    <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Bitcoin Cash (BCH) で寄付する</string>
-    <string name="about_bitcoin_bch">Bitcoin Cash</string>
-    <string name="about_bhim_summary">UPI で寄付する</string>
-    <string name="about_bhim">BHIM - UPI</string>
     <string name="onboarding_permission_esa">外部ストレージへのアクセス</string>
     <string name="onboarding_welcome_select">ようこそ</string>
     <string name="onboarding_title_welcome">ようこそ</string>
@@ -399,7 +387,6 @@
     <string name="plexus_progress">互換性をチェックしています…</string>
     <string name="checking_updates">更新の確認</string>
     <string name="loading">読み込み中</string>
-    <string name="made_with_love">インド製造<xliff:g id="heart_emoji">%1$s</xliff:g></string>
     <string name="pref_install_mode_microg">MicroG インストーラー</string>
     <string name="app_info_min_android">最低限Androidバージョン</string>
     <string name="onboarding_title_gsf_desc">依存関係が不足しています</string>

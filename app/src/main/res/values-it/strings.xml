@@ -124,22 +124,10 @@
     <string name="account_google">Google</string>
     <string name="account_anonymous">Anonimo</string>
     <string name="about_telegram">Telegram</string>
-    <string name="about_paypal_summary">Dona via PayPal</string>
-    <string name="about_paypal">PayPal</string>
-    <string name="about_libera_summary">Diventa sostenitore su Liberapay</string>
-    <string name="about_libera">Liberapay</string>
     <string name="about_gitlab_summary">Ottieni il codice sorgente di Aurora Store da Aurora OSS su GitLab.</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">Ottieni Aurora Store tramite F-Droid.</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Dona via Ethereum (ETH)</string>
-    <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Dona via Bitcoin (BTC)</string>
-    <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Dona via Bitcoin Cash (BCH)</string>
-    <string name="about_bitcoin_bch">Bitcoin Cash</string>
-    <string name="about_bhim_summary">Dona via UPI</string>
-    <string name="about_bhim">BHIM - UPI</string>
     <string name="toast_spoof_applied">Contraffazione dispositivo applicata.</string>
     <string name="toast_permission_granted">Autorizzazione concessa</string>
     <string name="toast_developer_setting_failed">Attiva le impostazioni sviluppatore dalle impostazioni del dispositivo per aprirle.</string>
@@ -381,7 +369,6 @@
     <string name="authentication_required_title">Autenticazione richiesta</string>
     <string name="authentication_required_unarchive">Accedi al tuo account Google Play per disarchiviare l\'applicazione!</string>
     <string name="about_aurora_store_summary">Aurora Store consente di cercare e scaricare applicazioni da canali ufficiali di Google Play. È possibile controllare le descrizioni delle app, gli screenshot, gli aggiornamenti, i commenti degli altri utenti e scaricare l\'APK direttamente da Google Play sul proprio dispositivo. Per utilizzare Aurora Store, si accede al proprio account Google Play quando si apre e si configura Aurora Store per la prima volta.\n\nA differenza di un app store tradizionale, Aurora Store non possiede, non concede in licenza e non distribuisce alcuna app. Tutte le app, le loro descrizioni, le schermate e gli altri contenuti di Aurora Store sono direttamente accessibili, scaricati e/o visualizzati da Google Play. Aurora Store funziona esattamente come un client o un browser, consentendo di accedere al proprio account Google Play e di trovare le app da Google Play.\n\nNota bene che Aurora Store non ha alcuna approvazione, sponsorizzazione o autorizzazione da parte di Google, di Google Play, delle app scaricate attraverso Aurora Store o degli sviluppatori di app; Aurora Store non ha alcuna affiliazione, collaborazione o collegamento con loro.</string>
-    <string name="made_with_love">Fatto con <xliff:g id="heart_emoji">%1$s</xliff:g> in India</string>
     <string name="checking_updates">Controllo degli aggiornamenti in corso</string>
     <string name="available_spoof">Disponibile</string>
     <string name="default_spoof">Predefinito/a</string>

@@ -49,14 +49,6 @@
     <string name="toast_apk_blacklisted">Exclues</string>
     <string name="toast_spoof_applied">L’usurpation d’appareil a été appliquée.</string>
     <string name="about_xda_summary">Consultez le fil de discussion d’Aurora Store sur XDA où vous trouverez discussions et suggestions.</string>
-    <string name="about_bitcoin_eth_summary">Faites un don avec Ethereum (ETH)</string>
-    <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Faites un don avec Bitcoin (BTC)</string>
-    <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Faites un don avec Bitcoin Cash (BCH)</string>
-    <string name="about_bitcoin_bch">Bitcoin Cash</string>
-    <string name="about_bhim_summary">Faites un don avec UPI</string>
-    <string name="about_bhim">BHIM – UPI</string>
     <string name="download_completed">Le téléchargement est terminé</string>
     <string name="download_canceled">Annulé</string>
     <string name="download_cancel_all">Tout annuler</string>
@@ -144,10 +136,6 @@
     <string name="about_xda">Forums XDA</string>
     <string name="about_telegram_summary">Participez au groupe d’assistance d’Aurora où vous trouverez discussions et suggestions.</string>
     <string name="about_telegram">Telegram</string>
-    <string name="about_paypal_summary">Faites un don avec PayPal</string>
-    <string name="about_paypal">PayPal</string>
-    <string name="about_libera_summary">Devenez mécène sur Liberapay</string>
-    <string name="about_libera">Liberapay</string>
     <string name="about_gitlab_summary">Obtenez le code source d’Aurora Store directement d’Aurora OSS sur GitLab.</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">Télécharger Aurora Store via F-Droid.</string>
@@ -382,7 +370,6 @@
     <string name="authentication_required_unarchive">Connectez-vous à votre compte Google Play pour désarchiver l’appli.</string>
     <string name="authentication_required_title">L’authentification est requise</string>
     <string name="checking_updates">Recherche de mises à jour</string>
-    <string name="made_with_love">Conçu en Inde avec <xliff:g id="heart_emoji">%1$s</xliff:g></string>
     <string name="default_spoof">Par défaut</string>
     <string name="available_spoof">Proposées</string>
     <string name="filter_latest">Récents</string>

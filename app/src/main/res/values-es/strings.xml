@@ -98,7 +98,6 @@
     <string name="details_think_this_app">¿Qué opinas de esta aplicación?</string>
     <string name="action_granted">Permitido</string>
     <string name="action_grant">Permitir</string>
-    <string name="about_bhim">BHIM - UPI</string>
     <string name="filter_review_two">Dos</string>
     <string name="filter_review_three">Tres</string>
     <string name="filter_review_positive">Positivas</string>
@@ -184,21 +183,10 @@
     <string name="about_xda">Foros XDA</string>
     <string name="about_telegram_summary">Únete al grupo de asistencia de Aurora para debatir o hacer sugerencias.</string>
     <string name="about_telegram">Telegram</string>
-    <string name="about_paypal_summary">Donar vía Paypal</string>
-    <string name="about_paypal">PayPal</string>
-    <string name="about_libera_summary">Conviértete en patrocinador con Liberapay</string>
-    <string name="about_libera">Liberapay</string>
     <string name="about_fdroid_summary">Obtén Aurora Store a través de F-Droid.</string>
     <string name="about_gitlab_summary">Obtén el código fuente de Aurora Store desde Aurora OSS en GitLab.</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Donar mediante Ethereum (ETH)</string>
-    <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Donar mediante Bitcoin (BTC)</string>
-    <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Donar mediante Bitcoin Cash (BCH)</string>
-    <string name="about_bitcoin_bch">Bitcoin Cash</string>
-    <string name="about_bhim_summary">Donar mediante UPI</string>
     <string name="purchase_not_found">Aplicación no encontrada</string>
     <string name="purchase_session_expired">Sesión caducada, vuelve a iniciar sesión para continuar.</string>
     <string name="purchase_unsupported">Aplicación no compatible</string>
@@ -382,7 +370,6 @@
     <string name="authentication_required_title">Autenticación obligatoria</string>
     <string name="authentication_required_unarchive">¡Por favor, inicia sesión en tu cuenta de Google Play para desarchivar la aplicación!</string>
     <string name="checking_updates">Buscando actualizaciones</string>
-    <string name="made_with_love">Hecho con <xliff:g id="heart_emoji">%1$s</xliff:g> en India</string>
     <string name="available_spoof">Disponible</string>
     <string name="default_spoof">Por defecto</string>
     <string name="action_select_all">Seleccionar todo</string>

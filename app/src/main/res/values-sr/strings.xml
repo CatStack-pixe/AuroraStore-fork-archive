@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="action_clear">Очисти</string>
-    <string name="about_paypal">PayPal</string>
     <string name="toast_purchase_blocked">Куповине апликација нису доступне на анонимним налозима.</string>
     <string name="toast_spoof_applied">Примењена лажна верзија уређаја.</string>
     <string name="toast_permission_granted">Дозвола одобрена</string>
@@ -188,21 +187,10 @@
     <string name="about_xda">XDA форум</string>
     <string name="about_telegram_summary">Придружите се Aurora групи за подршку за дискусије или предлоге.</string>
     <string name="about_telegram">Telegram</string>
-    <string name="about_paypal_summary">Донирајте преко PayPal-а</string>
-    <string name="about_libera_summary">Постаните покровитељ на Liberapay-у</string>
-    <string name="about_libera">Liberapay</string>
     <string name="about_gitlab_summary">Набавите изворни кôд Aurora Store-а путем Aurora OSS на GitLab-у.</string>
     <string name="about_gitlab">GitLab</string>
-    <string name="about_bhim_summary">Донирајте преко UPI-ја</string>
-    <string name="about_bitcoin_bch_summary">Донирајте преко Bitcoin Cash-а (BCH)</string>
-    <string name="about_bitcoin_btc_summary">Донирајте преко Bitcoin-а (BTC)</string>
     <string name="about_fdroid_summary">Набавите Aurora Store преко F-Droid-а.</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Донирајте преко Ethereum-а (ETH)</string>
-    <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch">Bitcoin Cash</string>
-    <string name="about_bhim">BHIM - UPI</string>
     <string name="dialog_desc_native_split">Не можете инсталирати пакет (подељени) апликација преко „Изворног” програма за инсталацију. Промените програм за инсталацију у „Сесијa”, „Услуге” или „Root”.</string>
     <string name="toast_aas_token_failed">Није могуће генерисати AAS токен</string>
     <string name="toast_rated_failed">Није могуће послати оцену</string>
@@ -406,7 +394,6 @@
     <string name="checking_updates">Провера ажурирања</string>
     <string name="authentication_required_title">Аутентификација неопходна</string>
     <string name="authentication_required_unarchive">Пријавите се на свој Google Play налог да бисте поништили архивирање апликације!</string>
-    <string name="made_with_love">Направљено од <xliff:g id="heart_emoji">%1$s</xliff:g> у Индији</string>
     <string name="default_spoof">Подразумевана</string>
     <string name="available_spoof">Доступна</string>
     <string name="toast_black_import_success">Црна листа је увезена!</string>

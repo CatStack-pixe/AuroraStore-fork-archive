@@ -1,15 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="about_gitlab_summary">Obține codul sursă Aurora Store de la Aurora OSS pe GitLab.</string>
-    <string name="about_libera_summary">Devino patron pe Liberapay</string>
-    <string name="about_bitcoin_btc_summary">Donează prin Bitcoin (BTC)</string>
-    <string name="about_bhim_summary">Donează prin UPI</string>
-    <string name="about_bitcoin_bch">Numerar Bitcoin</string>
     <string name="about_fdroid_summary">Obține Aurora Store prin intermediul F-Droid.</string>
-    <string name="about_bhim">BHIM - UPI</string>
-    <string name="about_bitcoin_bch_summary">Donează prin Bitcoin Cash (BCH)</string>
-    <string name="about_bitcoin_eth_summary">Donează prin Ethereum (ETH)</string>
-    <string name="about_paypal_summary">Donează prin PayPal</string>
     <string name="about_telegram_summary">Alătură-te grupului de suport Aurora pentru discuții sau sugestii.</string>
     <string name="about_xda_summary">Consultă forumul XDA Aurora Store pentru discuții sau sugestii.</string>
     <string name="account_anonymous">Anonim</string>
@@ -154,12 +146,8 @@
     <string name="onboarding_permission_notifications">Notificări</string>
     <string name="onboarding_permission_notifications_desc">Trimite notificări cu privire la starea instalărilor</string>
     <string name="pref_common_extra">Extra</string>
-    <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_eth">Ethereum</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_gitlab">GitLab</string>
-    <string name="about_libera">Liberapay</string>
-    <string name="about_paypal">PayPal</string>
     <string name="about_telegram">Telegram</string>
     <string name="account_google">Google</string>
     <string name="pref_filter_fdroid_summary">Nu se verifică actualizările pentru aplicațiile instalate de pe F-Droid</string>
@@ -381,7 +369,6 @@
     <string name="notification_channel_export">Notificare export aplicație</string>
     <string name="action_remove_all">Elimină tot</string>
     <string name="filter_latest">Cele mai recente</string>
-    <string name="made_with_love">Făcut cu <xliff:g id="heart_emoji">%1$s</xliff:g> în India</string>
     <string name="toast_black_import_failed">Nu s-a putut importa lista neagră!</string>
     <string name="toast_black_export_failed">Nu s-a putut exporta lista neagră!</string>
     <string name="toast_black_import_success">Lista neagră importată!</string>

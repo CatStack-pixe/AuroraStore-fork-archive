@@ -13,9 +13,6 @@
     <string name="details_dev_address">Adres</string>
     <string name="details_description">Beschrijving</string>
     <string name="details_dev_email">E-mail</string>
-    <string name="about_bitcoin_bch_summary">Doneer via Bitcoin Cash (BCH)</string>
-    <string name="about_bitcoin_btc_summary">Doneer via Bitcoin (BTC)</string>
-    <string name="about_bhim_summary">Doneer via UPI</string>
     <string name="installer_root_unavailable">Geen root-toegang. Sta toe of verander de installatiemethode.</string>
     <string name="about_gitlab_summary">Download de broncode van Aurora Store via Aurora OSS op GitLab.</string>
     <string name="about_fdroid_summary">Download de Aurora Store via F-Droid.</string>
@@ -209,17 +206,8 @@
     <string name="about_xda">XDA-forums</string>
     <string name="about_telegram_summary">Neem deel aan de Aurora Support-groep voor discussies of suggesties.</string>
     <string name="about_telegram">Telegram</string>
-    <string name="about_paypal_summary">Doneer via PayPal</string>
-    <string name="about_paypal">PayPal</string>
-    <string name="about_libera_summary">Word een patron op Liberapay</string>
-    <string name="about_libera">Liberapay</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Doneer via Ethereum (ETH)</string>
-    <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch">Bitcoin Cash</string>
-    <string name="about_bhim">BHIM - UPI</string>
     <string name="action_grant">Verlenen</string>
     <string name="toast_rated_success">Beoordeeld, het kan even duren voordat het zichtbaar is</string>
     <string name="title_manual_download">Handmatige installatie</string>
@@ -348,7 +336,6 @@
     <string name="pref_updates_auto_notify">Controleer &amp; stuur melding voor beschikbare updates</string>
     <string name="pref_updates_check_frequency_desc">Hoe vaak Aurora controleert op app-updates.</string>
     <string name="pref_updates_auto_off">Apps niet automatisch updaten</string>
-    <string name="made_with_love">Gemaakt met <xliff:g id="heart_emoji">%1$s</xliff:g> in India</string>
     <string name="item_required">Vereist</string>
     <string name="android_market_desc">Android Market was een online winkel die softwareapplicaties voor Android-apparaten aanbood. Deze winkel is sinds 2017 niet meer beschikbaar.</string>
     <string name="toast_proxy_failed">Proxy instellen mislukt</string>

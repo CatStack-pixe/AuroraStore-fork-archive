@@ -2,14 +2,8 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="account_google">Google</string>
     <string name="about_telegram">Telegram</string>
-    <string name="about_paypal">PayPal</string>
     <string name="about_gitlab">GitLab</string>
-    <string name="about_libera">Liberapay</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch">Bitcoin Cash</string>
-    <string name="about_bhim">BHIM - UPI</string>
     <string name="details_free">Senpaga</string>
     <string name="details_dev_website">Retejo</string>
     <string name="details_description">Priskribo</string>
@@ -146,7 +140,6 @@
     <string name="title_apps">Apoj</string>
     <string name="title_download_manager">Elŝutoj</string>
     <string name="title_library">Biblioteko</string>
-    <string name="about_libera_summary">Fariĝi donacanto ĉe Liberpay</string>
     <string name="action_join">Aniĝi</string>
     <string name="action_pending">Pritraktata</string>
     <string name="action_post">Afiŝi</string>
@@ -160,13 +153,8 @@
     <string name="about_wiki_title">Viki</string>
     <string name="download_eta_hrs">ankoraŭ %1$d h %2$d m %3$d s</string>
     <string name="menu_terms">Servkondiĉaro</string>
-    <string name="about_bitcoin_btc_summary">Donaci per Bitcoin (BTC)</string>
-    <string name="about_paypal_summary">Donaci per PayPal</string>
     <string name="about_fdroid_summary">Elŝuti Aurora store per F-Droid.</string>
-    <string name="about_bitcoin_bch_summary">Donaci per Bitcoin Cash (BCH)</string>
-    <string name="about_bitcoin_eth_summary">Donaci per Ethereum (ETH)</string>
     <string name="about_xda">XDA Forumoj</string>
-    <string name="about_bhim_summary">Donaci per UPI</string>
     <string name="pref_aurora_only">Nur Aurora-Store-apoj</string>
     <string name="pref_ui_no_for_you_desc">Vidigi “Por vi” paĝojn en hejmpaĝo</string>
     <string name="pref_ui_similar_apps">Similaj kaj rilataj apoj</string>

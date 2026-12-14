@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="details_dev_email">E-posta</string>
-    <string name="about_bitcoin_bch">Bitcoin Cash</string>
-    <string name="about_bhim">BHIM - UPI</string>
     <string name="details_dev_website">Web sitesi</string>
     <string name="about_xda">XDA Forumları</string>
     <string name="action_clear">Temizle</string>
@@ -17,20 +15,10 @@
     <string name="about_xda_summary">Tartışmalar veya öneriler için Aurora Store XDA başlığına bakın.</string>
     <string name="about_telegram_summary">Tartışmalar veya öneriler için Aurora Destek grubuna katılın.</string>
     <string name="about_telegram">Telegram</string>
-    <string name="about_paypal_summary">PayPal aracılığıyla bağış yapın</string>
-    <string name="about_paypal">PayPal</string>
-    <string name="about_libera_summary">Liberapay\'de patron olun</string>
-    <string name="about_libera">Liberapay</string>
     <string name="about_fdroid_summary">Aurora Store\'u F-Droid aracılığıyla edinin.</string>
     <string name="about_gitlab_summary">Aurora Store kaynak kodunu GitLab\'daki Aurora OSS\'den edinin.</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_eth_summary">Ethereum (ETH) ile bağış yapın</string>
-    <string name="about_bitcoin_btc_summary">Bitcoin (BTC) ile bağış yapın</string>
-    <string name="about_bitcoin_bch_summary">Bitcoin Cash (BCH) ile bağış yapın</string>
-    <string name="about_bhim_summary">UPI aracılığıyla bağış yapın</string>
     <string name="toast_manual_available">Tebrikler, aradığınız sürüm kodu bulundu. Şimdi indiriliyor.</string>
     <string name="toast_manual_unavailable">Aradığınız sürüm kodu bulunamadı.</string>
     <string name="toast_purchase_blocked">Uygulama satın alma anonim hesaplarda kullanılamaz.</string>
@@ -380,7 +368,6 @@
     <string name="status_completed">Tamamlandı</string>
     <string name="status_queued">Kuyruğa alındı</string>
     <string name="authentication_required_title">Yetkilendirme gerekli</string>
-    <string name="made_with_love">Hindistanda <xliff:g id="heart_emoji">%1$s</xliff:g> ile yapıldı</string>
     <string name="authentication_required_unarchive">Uygulamayı arşivden kaldırmak için lütfen Google Play hesabınızla giriş yapın!</string>
     <string name="checking_updates">Güncelleştirmeler için kontrol ediliyor</string>
     <string name="filter_latest">En Son</string>

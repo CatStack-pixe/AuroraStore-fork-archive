@@ -2,14 +2,6 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="about_wiki_title">وکی</string>
     <string name="about_wiki_summary">اکثر پوچھے گئے سوالات (F.A.Q.) کے جوابات تلاش کریں، ٹربل شوٹنگ کے اقدامات اور مزید بہت کچھ</string>
-    <string name="about_bhim">بھیم - یو پی آئی</string>
-    <string name="about_bhim_summary">UPI کے ذریعے عطیہ کریں</string>
-    <string name="about_bitcoin_bch">بٹ کوائن کیش</string>
-    <string name="about_bitcoin_bch_summary">بٹ کوائن کیش (BCH) کے ذریعے عطیہ کریں</string>
-    <string name="about_bitcoin_btc">بٹ کوائن</string>
-    <string name="about_bitcoin_btc_summary">بٹ کوائن (BTC) کے ذریعے عطیہ کریں</string>
-    <string name="about_bitcoin_eth">ایتھریم</string>
-    <string name="about_bitcoin_eth_summary">ایتھرئم (ای ٹی ایچ) کے ذریعے عطیہ کریں</string>
     <string name="about_fdroid">ایف ڈروڈ</string>
     <string name="about_fdroid_summary">ایف ڈروڈ کے ذریعے ارورہ اسٹور حاصل کریں۔</string>
     <string name="about_xda_summary">بات چیت یا تجاویز کے لئے ارورہ اسٹور XDA تھریڈ دیکھیں۔</string>
@@ -68,10 +60,6 @@
     <string name="details_compatibility_status_unsupported">غیر تعاون یافتہ: فعال نہیں</string>
     <string name="pref_updates_restrictions_title">خودکار تازہ کاریوں کی پابندیاں</string>
     <string name="about_gitlab">گٹ لیب</string>
-    <string name="about_libera">لبرپے</string>
-    <string name="about_libera_summary">لبرپے پر سرپرست بنیں</string>
-    <string name="about_paypal">پے پال</string>
-    <string name="about_paypal_summary">پے پال کے توسط سے عطیہ کریں</string>
     <string name="about_telegram">ٹیلیگرام</string>
     <string name="about_telegram_summary">مباحثوں یا تجاویز کے لئے ارورہ سپورٹ گروپ میں شامل ہوں۔</string>
     <string name="about_xda">ایکس ڈی اے فورمز</string>
@@ -353,7 +341,6 @@
     <string name="privacy_policy_title">رازداری کی پالیسی</string>
     <string name="privacy_policy_subtitle">سیکھیں کہ ارورہ اسٹور آپ کے ڈیٹا کو کس طرح استعمال کرتا ہے</string>
     <string name="disclaimer_subtitle">احتساب اور ذمہ داری</string>
-    <string name="made_with_love"><xliff:g id="heart_emoji">%1$s</xliff:g>ہندوستان میں بنایا گیا</string>
     <string name="about_aurora_store_title">ارورہ اسٹور کے بارے میں</string>
     <string name="pref_network_microg_login_desc">آسان سائن ان فلو کے لیے گوگل اکاؤنٹس میں سائن ان کرتے وقت مائیکرو جی کا استعمال کرکے تصدیق کریں۔</string>
     <string name="action_blacklist">بلیکلسٹ</string>

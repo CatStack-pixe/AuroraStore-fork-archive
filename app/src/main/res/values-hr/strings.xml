@@ -64,22 +64,10 @@
     <string name="about_xda">XDA forumi</string>
     <string name="about_telegram_summary">Pridruži se Aurora grupi podrške za rasprave ili prijedloge.</string>
     <string name="about_telegram">Telegram</string>
-    <string name="about_paypal_summary">Doniraj putem usluge PayPal</string>
-    <string name="about_paypal">PayPal</string>
-    <string name="about_libera_summary">Postani pokrovitelj na Liberapay</string>
-    <string name="about_libera">Liberapay</string>
     <string name="about_gitlab_summary">Nabavi izvorni kod za Aurora Store s Aurora OSS stranice na GitLabu.</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">Nabavi Aurora Store putem F-Droida.</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Doniraj putem usluge Ethereum (ETH)</string>
-    <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Doniraj putem usluge Bitcoin (BTC)</string>
-    <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Doniraj putem usluge Bitcoin Cash (BCH)</string>
-    <string name="about_bitcoin_bch">Bitcoin Cash</string>
-    <string name="about_bhim_summary">Doniraj putem usluge UPI</string>
-    <string name="about_bhim">BHIM – UPI</string>
     <string name="details_dev_address">Adresa</string>
     <string name="details_dev_website">Web-stranica</string>
     <string name="details_dev_email">E-pošta</string>
@@ -363,7 +351,6 @@
     <string name="pref_updates_check_frequency_desc">Konfiguriraj vremenske intervale za automatska aktualiziranja, u satima.</string>
     <string name="shizuku_installer_subtitle">Korištenje API-ja sustava izravno s administratorskim pravima</string>
     <string name="source_code_title">Izvorni kod</string>
-    <string name="made_with_love">Izrađeno sa <xliff:g id="heart_emoji">%1$s</xliff:g> u Indiji</string>
     <string name="manage_account">Upravljaj tvojim računom</string>
     <string name="title_search_suggestion">Prijedlog za pretragu</string>
     <string name="pref_install_mode_shizuku">Instalacija sa Shizuku</string>

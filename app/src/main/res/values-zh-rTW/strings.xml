@@ -47,20 +47,10 @@
     <string name="about_xda_summary">檢視 Aurora 商店的 XDA 討論串來討論或提供意見。</string>
     <string name="about_telegram_summary">加入 Aurora 支援社群來討論或提供建議。</string>
     <string name="about_telegram">Telegram</string>
-    <string name="about_paypal_summary">通過 PayPal 捐款</string>
-    <string name="about_paypal">PayPal</string>
-    <string name="about_libera">Liberapay</string>
     <string name="about_gitlab_summary">從 GitLab 上的 Aurora OSS 取得 Aurora 商店的原始碼。</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">從 F-Droid 取得 Aurora Store。</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">透過 Ethereum (ETH) 捐款</string>
-    <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">透過 Bitcoin (BTC) 捐款</string>
-    <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">透過 Bitcoin Cash (BCH) 捐款</string>
-    <string name="about_bitcoin_bch">比特幣現金</string>
-    <string name="about_bhim_summary">透過 UPI 捐款</string>
     <string name="app_updater_service_notif_text">啟用背景程式下載</string>
     <string name="app_updater_service_notif_title">背景程式下載</string>
     <string name="toast_export_failed">無法匯出裝置配置</string>
@@ -220,10 +210,8 @@
     <string name="action_get_local_apk">儲存 App bundle</string>
     <string name="action_filter_misc">更多選項</string>
     <string name="about_xda">XDA 論壇</string>
-    <string name="about_libera_summary">在 Liberapay 上贊助我們</string>
     <string name="onboarding_title_permissions">權限</string>
     <string name="onboarding_title_installer">安裝方式</string>
-    <string name="about_bhim">BHIM - UPI</string>
     <string name="download_progress">正在下載 • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="search_hint">搜尋應用程式與遊戲</string>
     <string name="pref_install_mode_am">AM 安裝程式</string>
@@ -404,7 +392,6 @@
     <string name="microg_privacy_policy">閱覽 microG 隱私政策</string>
     <string name="microg_license_agreement">閱覽 microG 許可與同意書</string>
     <string name="microg_website">前往 microG 官網</string>
-    <string name="made_with_love">用 <xliff:g id="heart_emoji">%1$s</xliff:g> 與血於印度製造</string>
     <string name="pref_clear_device_owner_desc">此將會撤銷階段安裝器能夠安靜地安裝應用程式的權限。是否繼續？</string>
     <string name="pref_dispenser_title">管理供應者</string>
     <string name="pref_dispenser_summary">查看與管理於匿名登入時的權杖供應者</string>

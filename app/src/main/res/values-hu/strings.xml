@@ -62,22 +62,10 @@
     <string name="about_xda">XDA-fórum</string>
     <string name="about_telegram_summary">Csatlakozzon az Aurora Támogatás csoporthoz beszélgetéshez és javaslatokért.</string>
     <string name="about_telegram">Telegram</string>
-    <string name="about_paypal_summary">Adakozás PayPalon</string>
-    <string name="about_paypal">PayPal</string>
-    <string name="about_libera_summary">Legyen támogató a Liberapay-en</string>
-    <string name="about_libera">Liberapay</string>
     <string name="about_gitlab_summary">Az Aurora Store forráskódjának beszerzése GitLabról.</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">Az Aurora Store beszerzése az F-Droidból.</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Adakozás Ethereum (ETH) segítségével</string>
-    <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Adakozás Bitcoin (BTC) segítségével</string>
-    <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Adakozás Bitcoin Cash (BCH) segítségével</string>
-    <string name="about_bitcoin_bch">Bitcoin Cash</string>
-    <string name="about_bhim_summary">Adakozás UPI segítségével</string>
-    <string name="about_bhim">BHIM – UPI</string>
     <string name="details_dev_email">E-mail</string>
     <string name="onboarding_title_welcome">Üdvözöljük</string>
     <string name="onboarding_title_permissions">Engedélyek</string>
@@ -382,7 +370,6 @@
     <string name="authentication_required_unarchive">Jelentkezzen be Google Play-fiókjába az alkalmazás archiválásának feloldásához!</string>
     <string name="authentication_required_title">Hitelesítés szükséges</string>
     <string name="checking_updates">Frissítések ellenőrzése</string>
-    <string name="made_with_love">Szeretettel &lt;xliff:g id=„heart_emoji”&gt;%1$s&lt;/xliff:g&gt; készült Indiában</string>
     <string name="default_spoof">Alapértelmezett</string>
     <string name="available_spoof">Elérhető</string>
     <string name="toast_black_import_success">Tiltólista importálva!</string>

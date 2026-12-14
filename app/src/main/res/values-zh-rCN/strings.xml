@@ -94,22 +94,10 @@
     <string name="about_xda">XDA 论坛</string>
     <string name="about_telegram_summary">加入 Aurora 群组以参与讨论或提出建议。</string>
     <string name="about_telegram">Telegram</string>
-    <string name="about_paypal_summary">通过 PayPal 捐款</string>
-    <string name="about_libera_summary">在 Liberapay 成为捐款者</string>
-    <string name="about_libera">Liberapay</string>
     <string name="about_gitlab_summary">在 GitLab 上的Aurora OSS获取 Aurora Store 源代码</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">在 F-Droid 获取 Aurora Store。</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">通过以太坊 (ETH) 捐款</string>
-    <string name="about_bitcoin_eth">以太坊</string>
-    <string name="about_bitcoin_btc_summary">通过比特币 (BTC) 捐款</string>
-    <string name="about_bitcoin_btc">比特币</string>
-    <string name="about_bitcoin_bch_summary">通过比特币现金 (BCH) 捐款</string>
-    <string name="about_bitcoin_bch">比特币现金</string>
-    <string name="about_bhim_summary">通过 UPI 捐款</string>
-    <string name="about_bhim">BHIM - UPI</string>
-    <string name="about_paypal">PayPal</string>
     <string name="action_disable">禁用</string>
     <string name="action_copy_link">复制链接</string>
     <string name="action_copy">复制</string>
@@ -382,7 +370,6 @@
     <string name="authentication_required_title">需要身份验证</string>
     <string name="authentication_required_unarchive">请登录 Google Play 账户取消存档该应用！</string>
     <string name="checking_updates">正在检查更新</string>
-    <string name="made_with_love">印度制作 <xliff:g id="heart_emoji">%1$s</xliff:g></string>
     <string name="default_spoof">默认</string>
     <string name="available_spoof">可用</string>
     <string name="action_remove_all">全部删除</string>
