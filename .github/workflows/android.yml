@@ -12,7 +12,7 @@ permissions:
 jobs:
   build:
     name: Vanilla Debug
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -25,16 +25,13 @@ jobs:
           java-version: '21'
           cache: gradle
 
-      - name: Install Android SDK packages
-        run: sdkmanager "platforms;android-37" "build-tools;36.0.0"
-
       - name: Build Vanilla Debug
         run: ./gradlew --no-daemon :app:assembleVanillaDebug
 
       - name: Verify APK and record checksum
         working-directory: app/build/outputs/apk/vanilla/debug
         run: |
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs app-vanilla-debug.apk
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs app-vanilla-debug.apk
           echo 'Test build signed with the public AOSP test key.' >> "$GITHUB_STEP_SUMMARY"
           sha256sum app-vanilla-debug.apk | tee -a "$GITHUB_STEP_SUMMARY"
 
