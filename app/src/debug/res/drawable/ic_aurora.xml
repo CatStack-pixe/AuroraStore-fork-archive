@@ -8,10 +8,9 @@
     android:height="24dp"
     android:viewportWidth="60"
     android:viewportHeight="60">
-    <group android:translateX="-6" android:translateY="-6">
-        <path
-            android:pathData="M33.4,15 C34.55,13 37.45,13 38.6,15 L58.6,49.5 C59.75,51.5 58.31,54 56,54 H16 C13.69,54 12.25,51.5 13.4,49.5 Z"
-            android:strokeColor="#FFFFFF"
-            android:strokeWidth="6" />
-    </group>
+    <path
+        android:pathData="M8,44 L30,6 L52,44 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineJoin="round"
+        android:strokeWidth="7.8" />
 </vector>

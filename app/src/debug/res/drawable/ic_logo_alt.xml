@@ -8,13 +8,20 @@
     android:height="108dp"
     android:viewportWidth="72"
     android:viewportHeight="72">
-    <!-- Keep a narrow white edge for contrast on dark wallpapers. -->
+    <!-- Android 6 uses solid shades in place of gradient strokes. -->
     <path
-        android:pathData="M33.4,15 C34.55,13 37.45,13 38.6,15 L58.6,49.5 C59.75,51.5 58.31,54 56,54 H16 C13.69,54 12.25,51.5 13.4,49.5 Z"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="7.5" />
+        android:pathData="M14,50 L36,12"
+        android:strokeLineCap="round"
+        android:strokeWidth="7.8"
+        android:strokeColor="#404040" />
     <path
-        android:pathData="M33.4,15 C34.55,13 37.45,13 38.6,15 L58.6,49.5 C59.75,51.5 58.31,54 56,54 H16 C13.69,54 12.25,51.5 13.4,49.5 Z"
-        android:strokeColor="#000000"
-        android:strokeWidth="5" />
+        android:pathData="M14,50 L58,50"
+        android:strokeLineCap="round"
+        android:strokeWidth="7.8"
+        android:strokeColor="#929292" />
+    <path
+        android:pathData="M36,12 L58,50"
+        android:strokeLineCap="round"
+        android:strokeWidth="7.8"
+        android:strokeColor="#D5D5D5" />
 </vector>
