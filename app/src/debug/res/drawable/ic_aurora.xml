@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+  ~ SPDX-FileCopyrightText: 2026 CatStack-pixe
   ~ SPDX-License-Identifier: GPL-3.0-or-later
   -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
@@ -7,9 +8,10 @@
     android:height="24dp"
     android:viewportWidth="60"
     android:viewportHeight="60">
-    <path
-        android:pathData="M30,9.5 L10,43.5 L50,43.5 Z"
-        android:strokeColor="#FFFFFF"
-        android:strokeLineJoin="round"
-        android:strokeWidth="12.5" />
+    <group android:translateX="-6" android:translateY="-6">
+        <path
+            android:pathData="M33.4,15 C34.55,13 37.45,13 38.6,15 L58.6,49.5 C59.75,51.5 58.31,54 56,54 H16 C13.69,54 12.25,51.5 13.4,49.5 Z"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="6" />
+    </group>
 </vector>

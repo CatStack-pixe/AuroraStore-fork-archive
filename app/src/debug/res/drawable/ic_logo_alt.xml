@@ -4,52 +4,17 @@
   ~ SPDX-License-Identifier: GPL-3.0-or-later
   -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="72"
     android:viewportHeight="72">
-    <!-- Preserve the original mark's overlapping pink, blue and amber strokes. -->
+    <!-- Keep a narrow white edge for contrast on dark wallpapers. -->
     <path
-        android:pathData="M16,49.5 L36,15.5"
-        android:strokeLineCap="round"
-        android:strokeWidth="12.5">
-        <aapt:attr name="android:strokeColor">
-            <gradient
-                android:startX="34"
-                android:startY="15.5"
-                android:endX="26"
-                android:endY="42.5"
-                android:startColor="#FF80AB"
-                android:endColor="#FF4081" />
-        </aapt:attr>
-    </path>
+        android:pathData="M33.4,15 C34.55,13 37.45,13 38.6,15 L58.6,49.5 C59.75,51.5 58.31,54 56,54 H16 C13.69,54 12.25,51.5 13.4,49.5 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="7.5" />
     <path
-        android:pathData="M16,49.5 L56,49.5"
-        android:strokeLineCap="round"
-        android:strokeWidth="12.5">
-        <aapt:attr name="android:strokeColor">
-            <gradient
-                android:startX="36"
-                android:startY="43.5"
-                android:endX="36"
-                android:endY="55.5"
-                android:startColor="#81D4FA"
-                android:endColor="#4FC3F7" />
-        </aapt:attr>
-    </path>
-    <path
-        android:pathData="M36,15.5 L56,49.5"
-        android:strokeLineCap="round"
-        android:strokeWidth="12.5">
-        <aapt:attr name="android:strokeColor">
-            <gradient
-                android:startX="36"
-                android:startY="15.5"
-                android:endX="56"
-                android:endY="49.5"
-                android:startColor="#FFC400"
-                android:endColor="#FFB300" />
-        </aapt:attr>
-    </path>
+        android:pathData="M33.4,15 C34.55,13 37.45,13 38.6,15 L58.6,49.5 C59.75,51.5 58.31,54 56,54 H16 C13.69,54 12.25,51.5 13.4,49.5 Z"
+        android:strokeColor="#000000"
+        android:strokeWidth="5" />
 </vector>
