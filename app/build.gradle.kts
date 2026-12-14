@@ -271,7 +271,4 @@ dependencies {
     implementation(libs.process.phoenix)
 
     "huaweiImplementation"(libs.huawei.hms.coreservice)
-
-    // LeakCanary
-    debugImplementation(libs.squareup.leakcanary.android)
 }

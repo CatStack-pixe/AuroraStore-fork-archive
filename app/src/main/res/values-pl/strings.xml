@@ -382,7 +382,6 @@
     <string name="authentication_required_title">Wymagane uwierzytelnienie</string>
     <string name="authentication_required_unarchive">Zaloguj się na swoje konto Google Play, aby przywrócić aplikację z archiwum!</string>
     <string name="checking_updates">Sprawdzanie aktualizacji</string>
-    <string name="made_with_love">Stworzono z <xliff:g id="heart_emoji">%1$s</xliff:g> w Indiach</string>
     <string name="default_spoof">Domyślny</string>
     <string name="available_spoof">Dostępny</string>
     <string name="action_remove_all">Usuń wszystkie</string>

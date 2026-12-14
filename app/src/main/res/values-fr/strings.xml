@@ -382,7 +382,6 @@
     <string name="authentication_required_unarchive">Connectez-vous à votre compte Google Play pour désarchiver l’appli.</string>
     <string name="authentication_required_title">L’authentification est requise</string>
     <string name="checking_updates">Recherche de mises à jour</string>
-    <string name="made_with_love">Conçu en Inde avec <xliff:g id="heart_emoji">%1$s</xliff:g></string>
     <string name="default_spoof">Par défaut</string>
     <string name="available_spoof">Proposées</string>
     <string name="filter_latest">Récents</string>

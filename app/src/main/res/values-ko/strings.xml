@@ -379,7 +379,6 @@
     <string name="item_required">필수</string>
     <string name="action_logout_confirmation_message">정말로 로그아웃할까요?</string>
     <string name="export_app_summary_success">앱 번들 내보내기 성공</string>
-    <string name="made_with_love">인도에서 <xliff:g id="heart_emoji">%1$s</xliff:g>을 담아 제작</string>
     <string name="export_app_title">파일 내보내기</string>
     <string name="remove_dispenser_summary">정말로 \"<xliff:g id="url">%1$s</xliff:g>\" 디스펜서를 제거할까요?</string>
     <string name="status_verifying">인증 중</string>

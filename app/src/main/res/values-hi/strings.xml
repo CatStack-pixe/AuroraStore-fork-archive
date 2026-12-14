@@ -397,7 +397,6 @@
     <string name="toast_black_export_failed">काली सूची निर्यात करने में असफल!</string>
     <string name="toast_black_export_success">काली सूची निर्यात की गयी!</string>
     <string name="pref_network_proxy_desc">प्रॉक्सी कॉन्फ़िगरेशन देखें और प्रबंधित करें</string>
-    <string name="made_with_love">भारत में <xliff:g id="heart_emoji">%1$s</xliff:g> से निर्मित</string>
     <string name="status_unavailable">अनुपलब्ध</string>
     <string name="plexus_powered">प्लेक्षस द्वारा चालित</string>
     <string name="plexus_progress">अनुकूलता जाँच जारी…</string>

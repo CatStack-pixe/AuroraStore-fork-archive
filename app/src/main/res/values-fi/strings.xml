@@ -356,7 +356,6 @@
     <string name="export_app_summary_success">Sovellusnippu viety onnistuneesti</string>
     <string name="action_logout_confirmation_title">Kirjaudutaanko ulos?</string>
     <string name="force_restart_title">Käynnistä Aurora Store uudelleen</string>
-    <string name="made_with_love">Luotu <xliff:g id="heart_emoji">%1$s</xliff:g> käyttäen Intiassa</string>
     <string name="status_verifying">Varmistetaan</string>
     <string name="toast_proxy_invalid">Epäkelpo välityspalvelimen URL-osoite, tarkista muotoilu!</string>
     <string name="toast_proxy_failed">Välityspalvelimen asettaminen epäonnistui</string>

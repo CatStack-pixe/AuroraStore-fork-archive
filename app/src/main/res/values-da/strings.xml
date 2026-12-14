@@ -336,7 +336,6 @@
     <string name="app_links_title">App-links</string>
     <string name="filter_latest">Seneste</string>
     <string name="updates_available">opdateringer tilgængelige</string>
-    <string name="made_with_love">Lavet med <xliff:g id="heart_emoji">%1$s</xliff:g> i Indien</string>
     <string name="android_market_desc">Android Market var en onlinebutik med softwareapplikationer designet til Android-enheder, som blev lukket i 2017.</string>
     <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> opdateringer tilgængelige</string>
     <string name="toast_proxy_failed">Kunne ikke indstille proxy</string>

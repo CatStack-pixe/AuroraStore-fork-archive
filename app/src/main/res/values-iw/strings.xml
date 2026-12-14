@@ -398,7 +398,6 @@
     <string name="microg_privacy_policy">קריאת מדיניות הפרטיות של microG</string>
     <string name="microg_license_agreement">קריאת רישיון השימוש וההסכם של microG</string>
     <string name="microg_website">ביקור באתר הפרויקט של microG</string>
-    <string name="made_with_love">נוצר עם <xliff:g id="heart_emoji">%1$s</xliff:g> בהודו</string>
     <string name="toast_black_import_failed">הייבוא של רשימת החסימה נכשל!</string>
     <string name="toast_black_export_failed">הייצוא של רשימת החסימה נכשל!</string>
     <string name="toast_black_import_success">רשימת החסימה יובאה!</string>

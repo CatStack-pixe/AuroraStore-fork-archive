@@ -168,12 +168,6 @@ private fun BrandHeader() {
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
-        Text(
-            text = stringResource(R.string.made_with_love, String(Character.toChars(0x2764))),
-            style = MaterialTheme.typography.bodyMedium,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
     }
 }
 

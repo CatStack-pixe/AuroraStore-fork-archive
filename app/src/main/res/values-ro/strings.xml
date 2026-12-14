@@ -381,7 +381,6 @@
     <string name="notification_channel_export">Notificare export aplicație</string>
     <string name="action_remove_all">Elimină tot</string>
     <string name="filter_latest">Cele mai recente</string>
-    <string name="made_with_love">Făcut cu <xliff:g id="heart_emoji">%1$s</xliff:g> în India</string>
     <string name="toast_black_import_failed">Nu s-a putut importa lista neagră!</string>
     <string name="toast_black_export_failed">Nu s-a putut exporta lista neagră!</string>
     <string name="toast_black_import_success">Lista neagră importată!</string>

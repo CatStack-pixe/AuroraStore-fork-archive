@@ -404,7 +404,6 @@
     <string name="microg_privacy_policy">閱覽 microG 隱私政策</string>
     <string name="microg_license_agreement">閱覽 microG 許可與同意書</string>
     <string name="microg_website">前往 microG 官網</string>
-    <string name="made_with_love">用 <xliff:g id="heart_emoji">%1$s</xliff:g> 與血於印度製造</string>
     <string name="pref_clear_device_owner_desc">此將會撤銷階段安裝器能夠安靜地安裝應用程式的權限。是否繼續？</string>
     <string name="pref_dispenser_title">管理供應者</string>
     <string name="pref_dispenser_summary">查看與管理於匿名登入時的權杖供應者</string>

@@ -382,7 +382,6 @@
     <string name="authentication_required_title">Nepieciešama autentificēšanās</string>
     <string name="authentication_required_unarchive">Lūgums pieteikties savā Google Play kontā, lai atceltu lietotnes arhivēšanu.</string>
     <string name="checking_updates">Pārbauda atjauninājumus</string>
-    <string name="made_with_love">Ar <xliff:g id="heart_emoji">%1$s</xliff:g> radīta Indijā</string>
     <string name="default_spoof">Noklusējums</string>
     <string name="available_spoof">Pieejams</string>
     <string name="action_remove_all">Noņemt visu</string>

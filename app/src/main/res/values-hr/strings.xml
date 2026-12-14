@@ -363,7 +363,6 @@
     <string name="pref_updates_check_frequency_desc">Konfiguriraj vremenske intervale za automatska aktualiziranja, u satima.</string>
     <string name="shizuku_installer_subtitle">Korištenje API-ja sustava izravno s administratorskim pravima</string>
     <string name="source_code_title">Izvorni kod</string>
-    <string name="made_with_love">Izrađeno sa <xliff:g id="heart_emoji">%1$s</xliff:g> u Indiji</string>
     <string name="manage_account">Upravljaj tvojim računom</string>
     <string name="title_search_suggestion">Prijedlog za pretragu</string>
     <string name="pref_install_mode_shizuku">Instalacija sa Shizuku</string>

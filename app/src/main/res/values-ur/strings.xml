@@ -353,7 +353,6 @@
     <string name="privacy_policy_title">رازداری کی پالیسی</string>
     <string name="privacy_policy_subtitle">سیکھیں کہ ارورہ اسٹور آپ کے ڈیٹا کو کس طرح استعمال کرتا ہے</string>
     <string name="disclaimer_subtitle">احتساب اور ذمہ داری</string>
-    <string name="made_with_love"><xliff:g id="heart_emoji">%1$s</xliff:g>ہندوستان میں بنایا گیا</string>
     <string name="about_aurora_store_title">ارورہ اسٹور کے بارے میں</string>
     <string name="pref_network_microg_login_desc">آسان سائن ان فلو کے لیے گوگل اکاؤنٹس میں سائن ان کرتے وقت مائیکرو جی کا استعمال کرکے تصدیق کریں۔</string>
     <string name="action_blacklist">بلیکلسٹ</string>

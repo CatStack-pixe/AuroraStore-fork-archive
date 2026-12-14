@@ -340,7 +340,6 @@
     <string name="authentication_required_unarchive">Tətbiqi arxivdən çıxarmaq üçün Google Play hesabınıza daxil olun!</string>
     <string name="source_code_title">Mənbə kodu</string>
     <string name="disclaimer_subtitle">Hesabat vermə və məsuliyyət</string>
-    <string name="made_with_love">Hindistanda <xliff:g id="heart_emoji"> %1$s</xliff:g> ilə hazırlanıb</string>
     <string name="force_restart_summary">Yeni dəyişdirilən tənzimləmələri tətbiq etmək üçün Aurora Store təkrar başladılmalıdır</string>
     <string name="add_dispenser_error">Yanlış URL</string>
     <string name="toast_fav_export_failed">Sevimliləri ixrac etmək alınmadı!</string>
