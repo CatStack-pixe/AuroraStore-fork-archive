@@ -1,16 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="details_dev_email">E-pasta adrese</string>
-    <string name="about_paypal">PayPal</string>
-    <string name="about_libera">Liberapay</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">Iegūt Aurora Store no F-Droid.</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_btc_summary">Ziedot ar Bitcoin (BTC)</string>
-    <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Ziedot ar Bitcoin Cash (BCH)</string>
-    <string name="about_bitcoin_bch">Bitcoin Cash</string>
-    <string name="about_bhim_summary">Ziedot ar UPI</string>
     <string name="action_logout">Atteikties</string>
     <string name="action_leave">Pamest</string>
     <string name="action_later">Vēlāk</string>
@@ -42,12 +35,8 @@
     <string name="account_google">Google</string>
     <string name="account_anonymous">Anonīms</string>
     <string name="about_telegram_summary">Pievienoties Aurora atbalsta kopai apspriedēm un ieteikumiem.</string>
-    <string name="about_paypal_summary">Ziedot ar PayPal</string>
-    <string name="about_libera_summary">Kļūt par labvēli Liberapay</string>
     <string name="about_gitlab_summary">Iegūt Aurora Store pirmkodu no Aurora OSS GitLab.</string>
     <string name="details_dev_website">Tīmekļa vietne</string>
-    <string name="about_bitcoin_eth_summary">Ziedot ar Ethereum (ETH)</string>
-    <string name="about_bitcoin_eth">Ethereum</string>
     <string name="about_telegram">Telegram</string>
     <string name="details_beta_available">Pievienoties beta programmai?</string>
     <string name="action_post">Publicēt</string>
@@ -199,7 +188,6 @@
     <string name="toast_manual_available">Apsveicam! Pieprasītā versija ir pieejama, tā tagad tiek lejupielādēta.</string>
     <string name="installer_shizuku_unavailable">Shizuku nav uzstādīta vai pareizi iestatīta.</string>
     <string name="about_xda_summary">Skatīt XDA forums Aurora Store tēmas diskusijas un ieteikumus.</string>
-    <string name="about_bhim">BHIM - UPI</string>
     <string name="about_xda">XDA forums</string>
     <string name="device_miui_description">Lūgums atspējot MIUI uzlabojumus, lai ļautu uzstādīšanu, pretējā gadījumā var izvēlēties superlietotāja vai pakalpojumu uzstādītāju.</string>
     <string name="dialog_desc_native_split">Nav iespējams uzstādīt apvienotās (sastāvošas no vairākām daļām) lietotnes ar iebūvēto uzstādītāju. Tas ir jānomaina uz sesijas, pakalpojumu vai superlietotāja uzstādītāju.</string>

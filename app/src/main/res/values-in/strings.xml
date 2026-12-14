@@ -1,13 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="about_paypal_summary">Donasi via PayPal</string>
-    <string name="about_paypal">PayPal</string>
-    <string name="about_libera">Liberapay</string>
     <string name="about_gitlab_summary">Dapatkan kode sumber Aurora Store dari laman Gitlab Aurora OSS.</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">Dapatkan Aurora Store melalui F-Droid.</string>
-    <string name="about_bhim_summary">Donasi via UPI</string>
-    <string name="about_bhim">BHIM - UPI</string>
     <string name="details_dev_website">Situs web</string>
     <string name="details_dev_email">Surel</string>
     <string name="action_filter_paid_apps">Berbayar</string>
@@ -47,15 +42,8 @@
     <string name="about_xda_summary">Lihat utas Aurora Store XDA untuk diskusi atau saran.</string>
     <string name="about_xda">Forum XDA</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Donasi via Ethereum (ETH)</string>
-    <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Donasi via Bitcoin (BTC)</string>
-    <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Donasi via Bitcoin Tunai (BCH)</string>
-    <string name="about_bitcoin_bch">Bitcoin Tunai</string>
     <string name="account_login_using">Masuk menggunakan</string>
     <string name="account_logout">Keluar dari Aurora</string>
-    <string name="about_libera_summary">Jadilah patron di Liberapay</string>
     <string name="details_beta">Program beta</string>
     <string name="action_whitelist">Daftar Putih</string>
     <string name="action_update_all">Perbarui semua</string>

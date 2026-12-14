@@ -35,7 +35,8 @@ jobs:
           "$aapt" dump xmltree app-vanilla-debug.apk --file AndroidManifest.xml > manifest.txt
           "$aapt" dump resources app-vanilla-debug.apk > resources.txt
           test "$(grep -c 'android.intent.category.LAUNCHER' manifest.txt)" -eq 1
-          if grep -Ei 'leakcanary|leak_canary|made_with_love' manifest.txt resources.txt; then
+          removed='leakcanary|leak_canary|made_with_love|about_(bitcoin|bhim|paypal|libera)'
+          if grep -Ei "$removed" manifest.txt resources.txt; then
             exit 1
           fi
 

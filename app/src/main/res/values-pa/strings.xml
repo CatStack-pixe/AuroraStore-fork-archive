@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="about_bhim_summary">ਯੂਪੀਆਈ (UPI) ਜ਼ਰੀਏ ਦਾਨ ਕਰੋ</string>
-    <string name="about_bhim">ਭੀਮ - ਯੂਪੀਆਈ</string>
     <string name="app_updater_service_notif_text">ਬੈਕਗਰਾਊਂਡ ਐਪ ਡਾਊਨਲੋਡ ਨੂੰ ਚਾਲੂ ਕਰਦਾ ਹੈ</string>
     <string name="app_updater_service_notif_title">ਬੈਕਗਰਾਊਂਡ ਐਪ ਡਾਊਨਲੋਡ</string>
     <string name="toast_export_success">ਡਿਵਾਈਸ ਸੰਰਚਨਾ ਐਕਸਪੋਰਟ ਸਫਲ</string>
@@ -210,19 +208,9 @@
     <string name="about_xda_summary">ਕੋਈ ਚਰਚਾ ਜਾਂ ਸੁਝਾਅ ਵਾਸਤੇ ਔਰੋਰਾ ਸਟੋਰ ਦੀ XDA ਵੈੱਬਸਾਈਟ ਵੇਖੋ।</string>
     <string name="about_xda">XDA ਫ਼ੋਰਮ</string>
     <string name="about_telegram_summary">ਕੋਈ ਚਰਚਾ ਜਾਂ ਸੁਝਾਅ ਵਾਸਤੇ ਔਰੋਰਾ ਸਹਾਇਤਾ ਟੈਲੀਗ੍ਰਾਮ ਗਰੁੱਪ ਨਾਲ ਜੁੜੋ।</string>
-    <string name="about_bitcoin_btc_summary">ਬਿੱਟ-ਕੋਇਨ (BTC) ਜ਼ਰੀਏ ਦਾਨ ਕਰੋ</string>
-    <string name="about_libera_summary">Liberapay ਤੇ ਸਰਪ੍ਰਸਤ ਬਣੋ</string>
-    <string name="about_libera">Liberapay</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth">ਐਥੇਰੀਅਮ</string>
-    <string name="about_bitcoin_btc">ਬਿੱਟ-ਕੋਇਨ</string>
-    <string name="about_bitcoin_bch_summary">ਬਿੱਟ-ਕੋਆਇਨ ਕੈਸ਼ (BCH) ਜ਼ਰੀਏ ਦਾਨ ਕਰੋ</string>
-    <string name="about_bitcoin_bch">ਬਿੱਟ-ਕੋਆਇਨ ਕੈਸ਼</string>
-    <string name="about_bitcoin_eth_summary">ਐਥੇਰੀਅਮ (ETH) ਜ਼ਰੀਏ ਦਾਨ ਕਰੋ</string>
     <string name="about_telegram">ਟੈਲੀਗ੍ਰਾਮ</string>
-    <string name="about_paypal_summary">PayPal ਜ਼ਰੀਏ ਦਾਨ ਕਰੋ</string>
-    <string name="about_paypal">PayPal</string>
     <string name="about_gitlab_summary">ਔਰੋਰਾ ਸਟੋਰ ਦਾ ਸ੍ਰੋਤ-ਕੋਡ ਗਿਟ-ਲੈਬ ਤੇ ਮੌਜੂਦ Aurora OSS ਤੋਂ ਪ੍ਰਾਪਤ ਕਰੋ।</string>
     <string name="session_verifying">ਸੈਸ਼ਨ ਦੀ ਪੁਸ਼ਟੀ ਕਰ ਰਿਹਾ</string>
     <string name="toast_import_failed">ਡਿਵਾਈਸ ਸੰਰਚਨਾ ਇੰਮਪੋਰਟ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ</string>

@@ -5,7 +5,6 @@
 
 package com.aurora.store.compose.ui.about
 
-import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -38,8 +37,6 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import com.aurora.extensions.browse
-import com.aurora.extensions.copyToClipBoard
-import com.aurora.extensions.viewExternal
 import com.aurora.store.BuildConfig.VERSION_CODE
 import com.aurora.store.BuildConfig.VERSION_NAME
 import com.aurora.store.R
@@ -74,13 +71,7 @@ private fun ScreenContent(onAboutAurora: () -> Unit = {}) {
         R.drawable.ic_xda,
         R.drawable.ic_telegram,
         R.drawable.ic_gitlab,
-        R.drawable.ic_fdroid,
-        R.drawable.ic_bitcoin_btc,
-        R.drawable.ic_bitcoin_bch,
-        R.drawable.ic_ethereum_eth,
-        R.drawable.ic_bhim,
-        R.drawable.ic_paypal,
-        R.drawable.ic_libera_pay
+        R.drawable.ic_fdroid
     )
 
     val links = linkURLS.mapIndexed { index, url ->
@@ -115,21 +106,7 @@ private fun ScreenContent(onAboutAurora: () -> Unit = {}) {
                 LinkListItem(
                     link = link,
                     onClick = {
-                        when {
-                            link.id == 0 -> onAboutAurora()
-                            link.url.startsWith("http") -> context.browse(link.url)
-                            // upi:// opens a payment app; if none is installed (or for crypto
-                            // addresses, which have no handler) copy the value to the clipboard.
-                            link.url.startsWith("upi") && context.viewExternal(link.url) -> Unit
-                            else -> {
-                                context.copyToClipBoard(link.url)
-                                Toast.makeText(
-                                    context,
-                                    R.string.toast_clipboard_copied,
-                                    Toast.LENGTH_SHORT
-                                ).show()
-                            }
-                        }
+                        if (link.id == 0) onAboutAurora() else context.browse(link.url)
                     }
                 )
             }
