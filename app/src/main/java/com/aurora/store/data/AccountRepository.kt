@@ -13,9 +13,7 @@ import com.aurora.store.data.room.account.AppAccountBinding
 import com.aurora.store.data.room.account.AppAccountBindingDao
 import javax.inject.Inject
 import javax.inject.Singleton
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 
 @Singleton
@@ -29,9 +27,6 @@ class AccountRepository @Inject constructor(
     // Account pickers need only display metadata. Keep tokens out of UI state.
     val accounts: Flow<List<Account>> = accountDao.accounts()
         .map { rows -> rows.map { it.redacted() } }
-    val defaultAccount: Flow<Account?> = accountDao.observeDefault()
-        .map { it?.unseal() }
-        .flowOn(Dispatchers.IO)
 
     suspend fun getAll(): List<Account> = accountDao.getAll().map { it.redacted() }
 
@@ -56,26 +51,32 @@ class AccountRepository @Inject constructor(
 
     suspend fun protectLegacyAccounts() = database.withTransaction {
         for (row in accountDao.getAll()) {
-            val sealed = row.mapSecrets { value, owner ->
-                if (value.startsWith(CredentialCipher.PREFIX)) value else cipher.encrypt(value, owner)
-            }
-            if (sealed != row) accountDao.upsert(sealed)
+            val migrated = row.mapSecrets(cipher::migrate)
+            if (migrated != row) accountDao.upsert(migrated)
         }
     }
 
-    suspend fun upsertAccount(account: Account) {
-        val row = if (account.isAnonymous) account.copy(id = Account.ANONYMOUS_ID) else account
+    suspend fun upsertAccount(account: Account, makeDefault: Boolean) = database.withTransaction {
+        val id = if (account.isAnonymous) Account.ANONYMOUS_ID else account.id
+        // Re-adding the selected account must not silently clear its default flag.
+        val selected = makeDefault || accountDao.getById(id)?.isDefault == true
+        val row = account.copy(id = id, isDefault = selected)
         accountDao.upsert(row.mapSecrets(cipher::encrypt))
+        if (makeDefault) accountDao.replaceDefault(id)
     }
 
     // A network refresh must not resurrect a removed account or change the selected one.
     suspend fun updateSession(account: Account) = database.withTransaction {
         val current = checkNotNull(accountDao.getById(account.id))
         check(current.addedAt == account.addedAt)
-        upsertAccount(account.copy(isDefault = current.isDefault))
+        val refreshed = account.copy(isDefault = current.isDefault)
+        accountDao.upsert(refreshed.mapSecrets(cipher::encrypt))
     }
 
-    suspend fun setDefault(id: String) = accountDao.replaceDefault(id)
+    suspend fun setDefault(id: String) = database.withTransaction {
+        checkNotNull(accountDao.getById(id))
+        accountDao.replaceDefault(id)
+    }
 
     /**
      * Removes an account and its bindings. If it was the default, promotes a new default

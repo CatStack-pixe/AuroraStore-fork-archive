@@ -35,8 +35,12 @@ internal class CredentialCipher(private val getKey: () -> SecretKey = ::accountK
         return cipher.doFinal(bytes, IV_SIZE, bytes.size - IV_SIZE).decodeToString()
     }
 
+    // Only the legacy import path can turn an existing plaintext column into ciphertext.
+    fun migrate(value: String, owner: String): String =
+        if (value.startsWith(PREFIX)) value else encrypt(value, owner)
+
     companion object {
-        const val PREFIX = "aurora:v1:"
+        internal const val PREFIX = "aurora:v1:"
         private const val IV_SIZE = 12
     }
 }

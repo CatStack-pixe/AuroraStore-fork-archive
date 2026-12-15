@@ -41,6 +41,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
@@ -64,8 +66,11 @@ class AuthProvider @Inject constructor(
 ) {
     private val sessionFactory = SessionFactory(httpEngine, AndroidLogger)
 
+    private class Snapshot(val anonymous: Boolean, val session: AuthenticatedSession?)
+
     @Volatile
-    private var cachedDefault: Account? = null
+    private var snapshot = Snapshot(true, null)
+    private val syncLock = Mutex()
 
     private val _sessionRejections = MutableStateFlow(0)
     val sessionRejections = _sessionRejections.asStateFlow()
@@ -76,16 +81,7 @@ class AuthProvider @Inject constructor(
     @Volatile
     private var previousSessionRejectionAt = 0L
 
-    @Volatile
-    private var cachedAuthData: AuthenticatedSession? = null
-
-    @Volatile
-    private var cacheWarm = false
-
-    /**
-     * Completed by the [init] collector's first emission, or when that collector fails, so
-     * [currentSession] can tell "not loaded yet" from "no account".
-     */
+    // Do not serve anonymous requests while the initial Keystore read is pending.
     private val firstLoad = CompletableDeferred<Unit>()
 
     init {
@@ -94,16 +90,10 @@ class AuthProvider @Inject constructor(
                 accountRepository.protectLegacyAccounts()
                 importLegacyAccountIfNeeded()
                 syncDefaultToPrefs()
-                accountRepository.defaultAccount.collect { account ->
-                    cachedDefault = account
-                    cachedAuthData = decodeAuthData(account)
-                    cacheWarm = true
-                    firstLoad.complete(Unit)
-                }
             } catch (error: Exception) {
                 if (error is kotlinx.coroutines.CancellationException) throw error
-                Log.e(TAG, "Account storage unavailable")
-                // With no usable key, expose no session. Never read a plaintext fallback.
+                AccountProvider.sync(context, null)
+                Log.e(TAG, "Could not migrate saved login")
             } finally {
                 firstLoad.complete(Unit)
             }
@@ -116,37 +106,25 @@ class AuthProvider @Inject constructor(
             return dispensers.filter(::isDispenserUrl).randomOrNull()
         }
 
-    /** Default account's session (or `null`). Served from the cache when warm (see [init]). */
     val authData: AuthenticatedSession?
-        get() = if (cacheWarm) cachedAuthData else decodeAuthData(defaultAccountSnapshot())
+        get() = loadedSnapshot().session
 
-    /** Whether the default account is anonymous. Served from the cache when warm (see [init]). */
     val isAnonymous: Boolean
-        get() = defaultAccountSnapshot()?.isAnonymous ?: true
+        get() = loadedSnapshot().anonymous
 
-    /**
-     * The default account mapped onto a v4 [AuthenticatedSession], for gplayapi v4's
-     * [com.aurora.gplayapi.session.AuthSessionSource] contract - resolved several times per API
-     * call and documented there as needing to be cheap: no disk, no network, on every
-     * invocation. Reads only the [init] collector's cache, suspending until its first emission:
-     * `null` means the default account has no usable session, which
-     * [com.aurora.gplayapi.session.DefaultPlaySessions] answers by minting an anonymous one.
-     * Answering `null` while the cache is still loading would mint one on every cold start that
-     * reaches Play before the account database does, such as a deep link into app details.
-     */
+    private fun loadedSnapshot(): Snapshot {
+        if (!firstLoad.isCompleted) runBlocking { firstLoad.await() }
+        return snapshot
+    }
+
     internal suspend fun currentSession(): AuthenticatedSession? {
         firstLoad.await()
-        return cachedAuthData
+        return snapshot.session
     }
 
     internal suspend fun defaultAccount(): Account? {
         firstLoad.await()
         return accountRepository.getDefault()
-    }
-
-    private fun defaultAccountSnapshot(): Account? {
-        if (!cacheWarm) runBlocking { firstLoad.await() }
-        return cachedDefault
     }
 
     // Old session JSON can be rebuilt from the account's encrypted refresh credential.
@@ -372,6 +350,7 @@ class AuthProvider @Inject constructor(
                     profilePicUrl = authData.userProfile?.artwork?.url ?: account.profilePicUrl
                 )
             )
+            syncDefaultToPrefs()
             authData
         }
     }
@@ -382,8 +361,16 @@ class AuthProvider @Inject constructor(
         syncDefaultToPrefs()
     }
 
-    suspend fun syncDefaultToPrefs() {
-        AccountProvider.sync(context, accountRepository.getDefault())
+    // Re-read the committed default under the lock. A slow Keystore read must not
+    // publish a previous account after a switch, removal or background refresh.
+    suspend fun syncDefaultToPrefs() = withContext(Dispatchers.IO) {
+        syncLock.withLock {
+            val account = accountRepository.getDefault()?.takeIf {
+                it.isAnonymous || it.authToken != null || it.aasToken != null
+            }
+            snapshot = Snapshot(account?.isAnonymous ?: true, decodeAuthData(account))
+            AccountProvider.sync(context, account)
+        }
     }
 
     /**
@@ -412,11 +399,8 @@ class AuthProvider @Inject constructor(
             authDataJson = json.encodeToString(authData),
             isDefault = false
         )
-        accountRepository.upsertAccount(account)
-        if (makeDefault) {
-            accountRepository.setDefault(account.id)
-            syncDefaultToPrefs()
-        }
+        accountRepository.upsertAccount(account, makeDefault)
+        syncDefaultToPrefs()
     }
 
     /**
@@ -426,7 +410,7 @@ class AuthProvider @Inject constructor(
      */
     fun logout() = runBlocking {
         accountRepository.getAll().forEach { accountRepository.removeAccount(it.id) }
-        AccountProvider.sync(context, null)
+        syncDefaultToPrefs()
     }
 
     private suspend fun importLegacyAccountIfNeeded() {

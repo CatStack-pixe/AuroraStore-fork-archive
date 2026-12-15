@@ -24,6 +24,16 @@ class CredentialCipherTest {
     }
 
     @Test
+    fun migrationNeverDoubleEncryptsOrFallsBackToPlaintext() {
+        val encrypted = cipher.migrate("previous token", "one:auth")
+        assertThat(encrypted).isNotEqualTo("previous token")
+        assertThat(cipher.migrate(encrypted, "one:auth")).isEqualTo(encrypted)
+        assertThat(cipher.decrypt(encrypted, "one:auth")).isEqualTo("previous token")
+        val locked = CredentialCipher { error("Key unavailable") }
+        assertThat(runCatching { locked.migrate("token", "one:auth") }.isFailure).isTrue()
+    }
+
+    @Test
     fun rejectsWrongAccountFieldAndKey() {
         val token = cipher.encrypt("test", "one:aas")
         val otherKey = KeyGenerator.getInstance("AES").generateKey()
