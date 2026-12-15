@@ -12,6 +12,7 @@ import com.aurora.Constants
 import com.aurora.extensions.TAG
 import com.aurora.gplayapi.android.AndroidLogger
 import com.aurora.gplayapi.device.DeviceProfile
+import com.aurora.gplayapi.device.DeviceRegistry
 import com.aurora.gplayapi.net.HttpEngine
 import com.aurora.gplayapi.session.AuthenticatedSession
 import com.aurora.gplayapi.session.SessionFactory
@@ -88,15 +89,21 @@ class AuthProvider @Inject constructor(
     private val firstLoad = CompletableDeferred<Unit>()
 
     init {
-        AuroraApp.scope.launch {
+        AuroraApp.scope.launch(Dispatchers.IO) {
             try {
+                accountRepository.protectLegacyAccounts()
                 importLegacyAccountIfNeeded()
+                syncDefaultToPrefs()
                 accountRepository.defaultAccount.collect { account ->
                     cachedDefault = account
                     cachedAuthData = decodeAuthData(account)
                     cacheWarm = true
                     firstLoad.complete(Unit)
                 }
+            } catch (error: Exception) {
+                if (error is kotlinx.coroutines.CancellationException) throw error
+                Log.e(TAG, "Account storage unavailable")
+                // With no usable key, expose no session. Never read a plaintext fallback.
             } finally {
                 firstLoad.complete(Unit)
             }
@@ -106,7 +113,7 @@ class AuthProvider @Inject constructor(
     val dispenserURL: String?
         get() {
             val dispensers = Preferences.getStringSet(context, PREFERENCE_DISPENSER_URLS)
-            return if (dispensers.isNotEmpty()) dispensers.random() else null
+            return dispensers.filter(::isDispenserUrl).randomOrNull()
         }
 
     /** Default account's session (or `null`). Served from the cache when warm (see [init]). */
@@ -132,41 +139,23 @@ class AuthProvider @Inject constructor(
         return cachedAuthData
     }
 
-    /**
-     * The default account: from the in-memory cache when warm, otherwise a one-off blocking query
-     * that also runs the legacy import. The cache is kept current by the [init] collector, so the
-     * blocking path only runs on the very first read before the first Flow emission.
-     */
-    private fun defaultAccountSnapshot(): Account? = if (cacheWarm) {
-        cachedDefault
-    } else {
-        runBlocking {
-            importLegacyAccountIfNeeded()
-            accountRepository.getDefault()
-        }
+    internal suspend fun defaultAccount(): Account? {
+        firstLoad.await()
+        return accountRepository.getDefault()
     }
 
-    /**
-     * Decodes [Account.authDataJson] as a v4 [AuthenticatedSession].
-     *
-     * A session persisted before this migration is v3 `AuthData` JSON, a different shape v4
-     * cannot read - caught here rather than propagated, and treated the same as "no session":
-     * [AuthViewModel]'s existing invalid-session path already re-mints from the plain
-     * email/token this class keeps redundantly ([AccountProvider]'s prefs mirror for the
-     * default account, [Account.aasToken]/[Account.authToken] for every other one via
-     * [refresh]), so this is a one-time, automatic re-login on first use after upgrading,
-     * never a hard failure.
-     */
+    private fun defaultAccountSnapshot(): Account? {
+        if (!cacheWarm) runBlocking { firstLoad.await() }
+        return cachedDefault
+    }
+
+    // Old session JSON can be rebuilt from the account's encrypted refresh credential.
     private fun decodeAuthData(account: Account?): AuthenticatedSession? =
         account?.authDataJson?.takeIf { it.isNotBlank() }?.let {
             try {
                 json.decodeFromString<AuthenticatedSession>(it)
-            } catch (exception: SerializationException) {
-                Log.e(
-                    TAG,
-                    "Stored session for ${account.id} is not a valid v4 session; treating as signed out",
-                    exception
-                )
+            } catch (_: SerializationException) {
+                Log.w(TAG, "Stored session needs reauthentication")
                 null
             }
         }
@@ -239,7 +228,7 @@ class AuthProvider @Inject constructor(
                     )
                 )
             } catch (exception: Exception) {
-                Log.e(TAG, "Failed to generate Session", exception)
+                Log.e(TAG, "Failed to generate Session")
                 return@withContext Result.failure(exception)
             }
         }
@@ -252,9 +241,14 @@ class AuthProvider @Inject constructor(
     suspend fun buildAnonymousAuthData(): Result<AuthenticatedSession> {
         return withContext(Dispatchers.IO) {
             try {
+                // The dispenser only needs a device template. Never send the user's
+                // hardware or imported profiles to a third-party dispenser.
+                val profiles = DeviceRegistry.available().map { it.toProperties() }
+                val template = profiles.firstOrNull { it.getProperty("Build.PRODUCT") == "lynx" }
+                    ?: profiles.first()
                 val body = postToDispenser(
-                    dispenserURL!!,
-                    json.encodeToString(spoofProvider.deviceProperties).toByteArray()
+                    checkNotNull(dispenserURL),
+                    json.encodeToString(template).toByteArray()
                 ).use { response ->
                     if (!response.isSuccessful) throwError(response, context)
                     response.body.string()
@@ -270,7 +264,7 @@ class AuthProvider @Inject constructor(
                 ).copy(isDispensed = true)
                 return@withContext Result.success(session)
             } catch (exception: Exception) {
-                Log.e(TAG, "Failed to generate AuthData", exception)
+                Log.e(TAG, "Failed to generate AuthData")
                 return@withContext Result.failure(exception)
             }
         }
@@ -281,13 +275,20 @@ class AuthProvider @Inject constructor(
         val headers = mapOf(
             "User-Agent" to "${APPLICATION_ID}-${VERSION_NAME}-${VERSION_CODE}"
         ).toHeaders()
+        require(isDispenserUrl(url))
+        val endpoint = url.toHttpUrl()
         val request = Request(
-            url = url.toHttpUrl(),
+            url = endpoint,
             headers = headers,
             method = "POST",
             body = body.toRequestBody("application/json".toMediaType())
         )
-        return okHttpClient.newCall(request).execute()
+        return okHttpClient.newBuilder()
+            .cache(null)
+            .followRedirects(false)
+            .build()
+            .newCall(request)
+            .execute()
     }
 
     /**
@@ -320,7 +321,7 @@ class AuthProvider @Inject constructor(
 
         return refresh(accountId).getOrElse { error ->
             throw IllegalStateException(
-                "Could not refresh session for account $accountId; re-authentication required",
+                "Could not refresh session. Re-authentication required",
                 error
             )
         }
@@ -336,7 +337,7 @@ class AuthProvider @Inject constructor(
         activity: Activity? = null
     ): Result<AuthenticatedSession> {
         val account = accountRepository.getById(accountId)
-            ?: return Result.failure(IllegalStateException("No account $accountId"))
+            ?: return Result.failure(IllegalStateException("No matching account"))
         return runCatching {
             val authData = when (account.type) {
                 AccountType.ANONYMOUS -> buildAnonymousAuthData().getOrThrow()
@@ -344,7 +345,7 @@ class AuthProvider @Inject constructor(
                     TokenType.AAS -> {
                         val aasToken = account.aasToken
                             ?: throw IllegalStateException(
-                                "AAS account ${account.id} has no aasToken"
+                                "Missing account credential"
                             )
                         buildGoogleAuthData(account.email, aasToken, TokenType.AAS)
                             .getOrThrow()
@@ -359,9 +360,13 @@ class AuthProvider @Inject constructor(
                     }
                 }
             }
-            accountRepository.upsertAccount(
+            require(authData.authToken.isNotBlank() && authData.deviceConfigToken.isNotBlank())
+            if (!account.isAnonymous) require(authData.email.equals(account.email, ignoreCase = true))
+            accountRepository.updateSession(
                 account.copy(
                     email = authData.email,
+                    authToken = authData.authToken,
+                    aasToken = authData.aasToken?.takeIf { it.isNotBlank() } ?: account.aasToken,
                     authDataJson = json.encodeToString(authData),
                     displayName = authData.userProfile?.name ?: account.displayName,
                     profilePicUrl = authData.userProfile?.artwork?.url ?: account.profilePicUrl
@@ -377,26 +382,8 @@ class AuthProvider @Inject constructor(
         syncDefaultToPrefs()
     }
 
-    /**
-     * Mirrors the current DB default account into the legacy single-account prefs. The login gate
-     * (`AccountProvider.isLoggedIn`) and the session-refresh paths still read those prefs, so this
-     * must be called after every change of *which* account is the default (login, set-default,
-     * account removal) to keep them in sync with the DB. Clears the prefs when no default remains.
-     */
     suspend fun syncDefaultToPrefs() {
-        val account = accountRepository.getDefault()
-        if (account == null) {
-            AccountProvider.logout(context)
-            return
-        }
-        val token = account.aasToken ?: account.authToken.orEmpty()
-        AccountProvider.login(context, account.email, token, account.tokenType, account.type)
-        account.authDataJson?.let { Preferences.putString(context, PREFERENCE_AUTH_DATA, it) }
-        Preferences.putBoolean(
-            context,
-            Preferences.PREFERENCE_AUTH_VIA_MICROG,
-            account.authViaMicroG
-        )
+        AccountProvider.sync(context, accountRepository.getDefault())
     }
 
     /**
@@ -410,6 +397,7 @@ class AuthProvider @Inject constructor(
         authViaMicroG: Boolean,
         makeDefault: Boolean = true
     ) {
+        require(authData.authToken.isNotBlank() && authData.deviceConfigToken.isNotBlank())
         val tokenType = if (authData.aasToken.isNullOrBlank()) TokenType.AUTH else TokenType.AAS
         val account = Account(
             id = Account.idFor(accountType, authData.email),
@@ -438,21 +426,7 @@ class AuthProvider @Inject constructor(
      */
     fun logout() = runBlocking {
         accountRepository.getAll().forEach { accountRepository.removeAccount(it.id) }
-        AccountProvider.logout(context)
-    }
-
-    /**
-     * Saves given [AuthenticatedSession]
-     */
-    fun saveAuthData(authData: AuthenticatedSession) {
-        Preferences.putString(context, PREFERENCE_AUTH_DATA, json.encodeToString(authData))
-    }
-
-    /**
-     * Removes saved session
-     */
-    fun removeAuthData(context: Context) {
-        Preferences.remove(context, PREFERENCE_AUTH_DATA)
+        AccountProvider.sync(context, null)
     }
 
     private suspend fun importLegacyAccountIfNeeded() {
@@ -465,26 +439,22 @@ class AuthProvider @Inject constructor(
             AccountType.ANONYMOUS
         }
         val email = Preferences.getString(context, Constants.ACCOUNT_EMAIL_PLAIN)
-        val aas = Preferences.getString(context, Constants.ACCOUNT_AAS_PLAIN).ifBlank { null }
-        val auth = Preferences.getString(context, Constants.ACCOUNT_AUTH_PLAIN).ifBlank { null }
-        val rawAuth = Preferences.getString(context, PREFERENCE_AUTH_DATA).ifBlank { null }
-
-        accountRepository.upsertAccount(
-            Account(
-                id = Account.idFor(type, email),
-                type = type,
-                email = email.ifBlank { "anonymous@aurora" },
-                aasToken = aas,
-                authToken = auth,
-                tokenType = if (aas != null) TokenType.AAS else TokenType.AUTH,
-                authViaMicroG = Preferences.getBoolean(
-                    context,
-                    Preferences.PREFERENCE_AUTH_VIA_MICROG,
-                    false
-                ),
-                authDataJson = rawAuth,
-                isDefault = true
-            )
+        // Legacy token slots may belong to different users. Import a single coherent
+        // session only, otherwise require a fresh sign-in.
+        val session = try {
+            val saved = Preferences.getString(context, PREFERENCE_AUTH_DATA)
+            json.decodeFromString<AuthenticatedSession>(saved)
+        } catch (_: IllegalArgumentException) {
+            return
+        }
+        if (!session.email.equals(email, ignoreCase = true) ||
+            session.isDispensed != (type == AccountType.ANONYMOUS) ||
+            session.authToken.isBlank() || session.deviceConfigToken.isBlank()
+        ) return
+        persistAccount(
+            session,
+            type,
+            Preferences.getBoolean(context, Preferences.PREFERENCE_AUTH_VIA_MICROG, false)
         )
     }
 

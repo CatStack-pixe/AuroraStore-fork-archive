@@ -87,7 +87,6 @@ fun SplashScreen(
         if (!accountName.isNullOrBlank()) {
             viewModel.buildMicroGAuthData(
                 email = accountName,
-                oldToken = null,
                 activity = activity,
                 onError = { googleLoading = false }
             )
@@ -120,12 +119,8 @@ fun SplashScreen(
                     )
                 }
             }
-            is AuthState.PendingAccountManager -> viewModel.buildMicroGAuthData(
-                email = state.email,
-                oldToken = state.token,
-                activity = activity,
-                onError = { googleLoading = false }
-            )
+            is AuthState.PendingAccountManager ->
+                viewModel.refreshDeviceAccount(state.accountId, activity)
             is AuthState.Failed -> {
                 anonymousLoading = false
                 googleLoading = false

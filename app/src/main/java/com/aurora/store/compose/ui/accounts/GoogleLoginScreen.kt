@@ -5,9 +5,12 @@
 
 package com.aurora.store.compose.ui.accounts
 
+import android.content.Context
 import android.os.Build
 import android.webkit.CookieManager
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebStorage
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -25,15 +28,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.gplayapi.session.TokenType
-import com.aurora.store.AuroraApp
-import com.aurora.store.R
 import com.aurora.store.compose.navigation.Destination
-import com.aurora.store.data.event.AuthEvent
 import com.aurora.store.data.model.AuthState
 import com.aurora.store.util.AC2DMUtil
 import com.aurora.store.util.Preferences
@@ -47,6 +45,7 @@ private const val AUTH_TOKEN = "oauth_token"
 // the legacy id="profileIdentifier" selector no longer matches.
 private const val JS_PROFILE_EMAIL = """
     (function() {
+        if (location.origin !== 'https://accounts.google.com') return null;
         var el = document.querySelector('[data-profile-identifier][data-email]');
         return el ? el.getAttribute('data-email') : null;
     })();
@@ -59,36 +58,10 @@ fun GoogleLoginScreen(
     viewModel: AuthViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
-    val resources = LocalResources.current
     val authState by viewModel.authState.collectAsStateWithLifecycle()
     var progress by remember { mutableFloatStateOf(0f) }
     var isIndeterminate by remember { mutableStateOf(true) }
     var isLoading by remember { mutableStateOf(true) }
-
-    LaunchedEffect(Unit) {
-        AuroraApp.events.authEvent.collect { event ->
-            if (event is AuthEvent.GoogleLogin) {
-                if (event.success) {
-                    if (addAccount) {
-                        viewModel.addGoogleAuthData(event.email, event.token)
-                    } else {
-                        viewModel.buildGoogleAuthData(
-                            event.email,
-                            event.token,
-                            TokenType.AAS
-                        )
-                    }
-                } else {
-                    Toast.makeText(
-                        context,
-                        event.error ?: resources.getString(R.string.toast_aas_token_failed),
-                        Toast.LENGTH_LONG
-                    ).show()
-                    onNavigateTo(if (addAccount) Destination.Accounts else Destination.Splash())
-                }
-            }
-        }
-    }
 
     // In add-account mode the default session is left untouched, so don't let the authState
     // effect bounce to Main. Navigate back to the account screen once the add completes.
@@ -107,7 +80,10 @@ fun GoogleLoginScreen(
                         Preferences.getInteger(context, Preferences.PREFERENCE_DEFAULT_SELECTED_TAB)
                     )
                 )
-                is AuthState.Failed -> onNavigateTo(Destination.Splash())
+                is AuthState.Failed -> {
+                    Toast.makeText(context, (authState as AuthState.Failed).status, Toast.LENGTH_LONG).show()
+                    onNavigateTo(Destination.Splash())
+                }
                 else -> Unit
             }
         }
@@ -128,11 +104,8 @@ fun GoogleLoginScreen(
             modifier = Modifier.fillMaxSize(),
             factory = { ctx ->
                 val cookieManager = CookieManager.getInstance()
-                WebView(ctx).apply {
-                    cookieManager.removeAllCookies(null)
-                    cookieManager.acceptThirdPartyCookies(this)
-                    cookieManager.setAcceptThirdPartyCookies(this, true)
-
+                LoginWebView(ctx).apply {
+                    cookieManager.setAcceptThirdPartyCookies(this, false)
                     webChromeClient = object : WebChromeClient() {
                         override fun onProgressChanged(view: WebView?, newProgress: Int) {
                             super.onProgressChanged(view, newProgress)
@@ -148,30 +121,66 @@ fun GoogleLoginScreen(
                     }
 
                     webViewClient = object : WebViewClient() {
+                        @Deprecated("Required on Android 6")
+                        override fun shouldOverrideUrlLoading(view: WebView, url: String) =
+                            !isGoogleLoginUrl(url)
+
+                        override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) =
+                            request.isForMainFrame && !isGoogleLoginUrl(request.url.toString())
+
+                        override fun onPageStarted(view: WebView, url: String, favicon: android.graphics.Bitmap?) {
+                            if (!isGoogleLoginUrl(url)) view.stopLoading()
+                        }
+
                         override fun onPageFinished(view: WebView, url: String) {
-                            val cookies = CookieManager.getInstance().getCookie(url) ?: return
-                            val cookieMap = AC2DMUtil.parseCookieString(cookies)
-                            val oauthToken = cookieMap[AUTH_TOKEN] ?: return
+                            if (!canExchange(url)) return
+                            val cookies = cookieManager.getCookie(url) ?: return
+                            val token = AC2DMUtil.parseCookieString(cookies)[AUTH_TOKEN]
+                                ?.takeIf { it.isNotBlank() } ?: return
                             view.evaluateJavascript(JS_PROFILE_EMAIL) { result ->
-                                val email = result.trim('"')
-                                viewModel.buildAuthData(view.context, email, oauthToken)
+                                if (!canExchange(url)) return@evaluateJavascript
+                                val email = result?.trim('"')?.takeIf { '@' in it }.orEmpty()
+                                exchanged = true
+                                viewModel.buildAuthData(email, token, addAccount)
                             }
                         }
                     }
 
                     settings.apply {
-                        allowContentAccess = true
+                        allowContentAccess = false
+                        allowFileAccess = false
+                        mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
                         domStorageEnabled = true
                         javaScriptEnabled = true
-                        cacheMode = WebSettings.LOAD_DEFAULT
+                        cacheMode = WebSettings.LOAD_NO_CACHE
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                            safeBrowsingEnabled = false
+                            safeBrowsingEnabled = true
                         }
                     }
 
-                    loadUrl(EMBEDDED_SETUP_URL)
+                    cookieManager.removeAllCookies {
+                        if (!released) loadUrl(EMBEDDED_SETUP_URL)
+                    }
                 }
+            },
+            onReset = null,
+            onRelease = { view ->
+                view.released = true
+                view.stopLoading()
+                view.clearHistory()
+                view.clearCache(true)
+                CookieManager.getInstance().removeAllCookies(null)
+                WebStorage.getInstance().deleteAllData()
+                view.destroy()
             }
         )
     }
+}
+
+private class LoginWebView(context: Context) : WebView(context) {
+    var released = false
+    var exchanged = false
+
+    fun canExchange(page: String): Boolean =
+        !released && !exchanged && url == page && isGoogleLoginUrl(page)
 }

@@ -89,14 +89,6 @@ configure<ApplicationExtension> {
                 storePassword = properties["KEY_PASSWORD"] as String
             }
         }
-        create("aosp") {
-            // Generated from the AOSP test key:
-            // https://android.googlesource.com/platform/build/+/refs/tags/android-11.0.0_r29/target/product/security/testkey.pk8
-            keyAlias = "testkey"
-            keyPassword = "testkey"
-            storeFile = file("testkey.jks")
-            storePassword = "testkey"
-        }
     }
 
     buildTypes {
@@ -120,7 +112,8 @@ configure<ApplicationExtension> {
 
         debug {
             applicationIdSuffix = ".debug"
-            signingConfig = signingConfigs.getByName("aosp")
+            // The Android plugin generates a private key per development machine or CI runner.
+            isDebuggable = false
         }
     }
 

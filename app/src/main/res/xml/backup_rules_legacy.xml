@@ -4,6 +4,8 @@
   ~ SPDX-License-Identifier: GPL-3.0-or-later
   -->
 <full-backup-content>
+    <exclude domain="database" path="." />
+    <exclude domain="sharedpref" path="." />
     <exclude
         domain="file"
         path="Downloads/" />

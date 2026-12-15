@@ -34,6 +34,9 @@ jobs:
           aapt="$ANDROID_HOME/build-tools/37.0.0/aapt2"
           "$aapt" dump xmltree app-vanilla-debug.apk --file AndroidManifest.xml > manifest.txt
           "$aapt" dump resources app-vanilla-debug.apk > resources.txt
+          if grep -Eq 'android:debuggable[^=]*=true' manifest.txt; then
+            exit 1
+          fi
           test "$(grep -c 'android.intent.category.LAUNCHER' manifest.txt)" -eq 1
           removed='leakcanary|leak_canary|made_with_love|about_(bitcoin|bhim|paypal|libera)'
           if grep -Ei "$removed" manifest.txt resources.txt; then
@@ -43,8 +46,12 @@ jobs:
       - name: Verify APK and record checksum
         working-directory: app/build/outputs/apk/vanilla/debug
         run: |
-          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs app-vanilla-debug.apk
-          echo 'Test build signed with the public AOSP test key.' >> "$GITHUB_STEP_SUMMARY"
+          set -o pipefail
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs app-vanilla-debug.apk | tee signer.txt
+          if grep -qi 'a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc' signer.txt; then
+            exit 1
+          fi
+          echo 'Test build signed with a runner-local key. New runs cannot update this APK in place.' >> "$GITHUB_STEP_SUMMARY"
           sha256sum app-vanilla-debug.apk | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Upload installable APK

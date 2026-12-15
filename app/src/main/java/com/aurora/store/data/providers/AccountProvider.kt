@@ -6,9 +6,10 @@
 package com.aurora.store.data.providers
 
 import android.content.Context
+import androidx.core.content.edit
 import com.aurora.Constants
-import com.aurora.gplayapi.session.TokenType
 import com.aurora.store.data.model.AccountType
+import com.aurora.store.data.room.account.Account
 import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_AUTH_DATA
 
@@ -25,47 +26,16 @@ object AccountProvider {
     fun isLoggedIn(context: Context): Boolean =
         Preferences.getBoolean(context, Constants.ACCOUNT_SIGNED_IN, false)
 
-    fun getLoginEmail(context: Context): String? {
-        val email = Preferences.getString(context, Constants.ACCOUNT_EMAIL_PLAIN)
-        return email.ifBlank { null }
-    }
-
-    fun getLoginToken(context: Context): Pair<String, TokenType>? {
-        val email = Preferences.getString(context, Constants.ACCOUNT_EMAIL_PLAIN)
-        val aasToken = Preferences.getString(context, Constants.ACCOUNT_AAS_PLAIN)
-        val authToken = Preferences.getString(context, Constants.ACCOUNT_AUTH_PLAIN)
-
-        if (email.isBlank() && (aasToken.isBlank() || authToken.isBlank())) return null
-
-        val tokenType = if (aasToken.isBlank()) TokenType.AUTH else TokenType.AAS
-        return Pair(aasToken.ifBlank { authToken }, tokenType)
-    }
-
-    fun login(
-        context: Context,
-        email: String,
-        token: String,
-        tokenType: TokenType,
-        accountType: AccountType
-    ) {
-        Preferences.putBoolean(context, Constants.ACCOUNT_SIGNED_IN, true)
-        Preferences.putString(context, Constants.ACCOUNT_EMAIL_PLAIN, email)
-        Preferences.putString(context, Constants.ACCOUNT_TYPE, accountType.name)
-
-        if (tokenType == TokenType.AAS) {
-            Preferences.putString(context, Constants.ACCOUNT_AAS_PLAIN, token)
-        } else {
-            Preferences.putString(context, Constants.ACCOUNT_AUTH_PLAIN, token)
+    // Keep the synchronous navigation gates, never a second copy of credentials.
+    fun sync(context: Context, account: Account?) {
+        Preferences.getPrefs(context).edit {
+            remove(PREFERENCE_AUTH_DATA)
+            remove(Constants.ACCOUNT_EMAIL_PLAIN)
+            remove(Constants.ACCOUNT_AAS_PLAIN)
+            remove(Constants.ACCOUNT_AUTH_PLAIN)
+            putBoolean(Constants.ACCOUNT_SIGNED_IN, account != null)
+            putString(Constants.ACCOUNT_TYPE, account?.type?.name)
+            putBoolean(Preferences.PREFERENCE_AUTH_VIA_MICROG, account?.authViaMicroG == true)
         }
-    }
-
-    fun logout(context: Context) {
-        Preferences.remove(context, PREFERENCE_AUTH_DATA)
-        Preferences.remove(context, Constants.ACCOUNT_SIGNED_IN)
-        Preferences.remove(context, Constants.ACCOUNT_TYPE)
-        Preferences.remove(context, Constants.ACCOUNT_EMAIL_PLAIN)
-        Preferences.remove(context, Constants.ACCOUNT_AAS_PLAIN)
-        Preferences.remove(context, Constants.ACCOUNT_AUTH_PLAIN)
-        Preferences.remove(context, Preferences.PREFERENCE_AUTH_VIA_MICROG)
     }
 }

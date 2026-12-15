@@ -5,35 +5,74 @@
 
 package com.aurora.store.data
 
+import androidx.room.withTransaction
+import com.aurora.store.data.room.AuroraDatabase
 import com.aurora.store.data.room.account.Account
 import com.aurora.store.data.room.account.AccountDao
 import com.aurora.store.data.room.account.AppAccountBinding
 import com.aurora.store.data.room.account.AppAccountBindingDao
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 
 @Singleton
 class AccountRepository @Inject constructor(
+    private val database: AuroraDatabase,
     private val accountDao: AccountDao,
     private val bindingDao: AppAccountBindingDao
 ) {
+    private val cipher = CredentialCipher()
+
+    // Account pickers need only display metadata. Keep tokens out of UI state.
     val accounts: Flow<List<Account>> = accountDao.accounts()
+        .map { rows -> rows.map { it.redacted() } }
     val defaultAccount: Flow<Account?> = accountDao.observeDefault()
+        .map { it?.unseal() }
+        .flowOn(Dispatchers.IO)
 
-    suspend fun getAll(): List<Account> = accountDao.getAll()
+    suspend fun getAll(): List<Account> = accountDao.getAll().map { it.redacted() }
 
-    suspend fun getDefault(): Account? = accountDao.getDefault()
+    suspend fun getDefault(): Account? = accountDao.getDefault()?.unseal()
 
-    suspend fun getById(id: String): Account? = accountDao.getById(id)
+    suspend fun getById(id: String): Account? = accountDao.getById(id)?.unseal()
 
-    /** Inserts/updates an account. Enforces the single-anonymous invariant. */
-    suspend fun upsertAccount(account: Account) {
-        if (account.isAnonymous) {
-            accountDao.upsert(account.copy(id = Account.ANONYMOUS_ID))
-        } else {
-            accountDao.upsert(account)
+    private fun Account.redacted() = copy(aasToken = null, authToken = null, authDataJson = null)
+
+    private fun Account.mapSecrets(transform: (String, String) -> String) = copy(
+        aasToken = aasToken?.let { transform(it, "$id:aas") },
+        authToken = authToken?.let { transform(it, "$id:auth") },
+        authDataJson = authDataJson?.let { transform(it, "$id:session") }
+    )
+
+    private fun Account.unseal(): Account = try {
+        mapSecrets(cipher::decrypt)
+    } catch (_: Exception) {
+        // Missing key or invalid authentication tag. Never use ciphertext as a token.
+        redacted()
+    }
+
+    suspend fun protectLegacyAccounts() = database.withTransaction {
+        for (row in accountDao.getAll()) {
+            val sealed = row.mapSecrets { value, owner ->
+                if (value.startsWith(CredentialCipher.PREFIX)) value else cipher.encrypt(value, owner)
+            }
+            if (sealed != row) accountDao.upsert(sealed)
         }
+    }
+
+    suspend fun upsertAccount(account: Account) {
+        val row = if (account.isAnonymous) account.copy(id = Account.ANONYMOUS_ID) else account
+        accountDao.upsert(row.mapSecrets(cipher::encrypt))
+    }
+
+    // A network refresh must not resurrect a removed account or change the selected one.
+    suspend fun updateSession(account: Account) = database.withTransaction {
+        val current = checkNotNull(accountDao.getById(account.id))
+        check(current.addedAt == account.addedAt)
+        upsertAccount(account.copy(isDefault = current.isDefault))
     }
 
     suspend fun setDefault(id: String) = accountDao.replaceDefault(id)
