@@ -5,7 +5,6 @@
 
 package com.aurora.store.compose.ui.dispenser
 
-import android.util.Patterns
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -31,6 +30,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.aurora.store.R
+import com.aurora.store.data.providers.isDispenserUrl
 import kotlinx.coroutines.android.awaitFrame
 
 /**
@@ -75,7 +75,7 @@ fun InputDispenserDialog(onAdd: (url: String) -> Unit = {}, onDismiss: () -> Uni
         confirmButton = {
             TextButton(
                 onClick = { onAdd(url.text) },
-                enabled = Patterns.WEB_URL.matcher(url.text).matches()
+                enabled = isDispenserUrl(url.text)
             ) {
                 Text(text = stringResource(R.string.add))
             }

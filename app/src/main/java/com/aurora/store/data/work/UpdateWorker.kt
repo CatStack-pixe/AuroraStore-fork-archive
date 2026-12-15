@@ -33,7 +33,6 @@ import com.aurora.store.data.model.UpdateMode
 import com.aurora.store.data.providers.AccountProvider
 import com.aurora.store.data.providers.AuthProvider
 import com.aurora.store.data.providers.BlacklistProvider
-import com.aurora.store.data.providers.GoogleAccountTokenProvider
 import com.aurora.store.data.room.update.IgnoredUpdateDao
 import com.aurora.store.data.room.update.Update
 import com.aurora.store.data.room.update.UpdateDao
@@ -77,11 +76,10 @@ class UpdateWorker @AssistedInject constructor(
     private val ignoredUpdateDao: IgnoredUpdateDao,
     private val downloadHelper: DownloadHelper,
     private val authProvider: AuthProvider,
-    tokenProvider: GoogleAccountTokenProvider,
     private val playClient: PlayClient,
     @Assisted private val context: Context,
     @Assisted workerParams: WorkerParameters
-) : AuthWorker(authProvider, tokenProvider, context, workerParams) {
+) : AuthWorker(authProvider, context, workerParams) {
 
     companion object {
         private const val NOTIFICATION_ID = 100

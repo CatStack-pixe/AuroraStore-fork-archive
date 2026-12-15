@@ -46,7 +46,6 @@ import com.aurora.store.data.model.DownloadInfo
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.model.DownloadStatus.Companion.installerStates
 import com.aurora.store.data.providers.AuthProvider
-import com.aurora.store.data.providers.GoogleAccountTokenProvider
 import com.aurora.store.data.room.download.Download
 import com.aurora.store.data.room.download.DownloadDao
 import com.aurora.store.module.NoAuth
@@ -90,7 +89,6 @@ import okhttp3.Response
 @HiltWorker
 class DownloadWorker @AssistedInject constructor(
     private val authProvider: AuthProvider,
-    tokenProvider: GoogleAccountTokenProvider,
     private val downloadDao: DownloadDao,
     private val appInstaller: AppInstaller,
     private val okHttpClient: OkHttpClient,
@@ -100,7 +98,7 @@ class DownloadWorker @AssistedInject constructor(
     private val accountRepository: AccountRepository,
     @Assisted private val context: Context,
     @Assisted workerParams: WorkerParameters
-) : AuthWorker(authProvider, tokenProvider, context, workerParams) {
+) : AuthWorker(authProvider, context, workerParams) {
 
     companion object {
         private const val NOTIFICATION_ID: Int = 200

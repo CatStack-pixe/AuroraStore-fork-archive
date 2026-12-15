@@ -8,7 +8,6 @@ package com.aurora.store.data.network
 import android.content.Context
 import android.util.Base64
 import android.util.Log
-import com.aurora.store.BuildConfig
 import com.aurora.store.R
 import com.aurora.store.data.model.Algorithm
 import com.aurora.store.data.model.ProxyInfo
@@ -46,19 +45,13 @@ object OkHttpClientModule {
     private const val CERT_BEGIN = "-----BEGIN CERTIFICATE-----"
     private const val CERT_END = "-----END CERTIFICATE-----"
 
-    /**
-     * This network interceptor tags authenticated responses with `Vary: Authorization` so the cache
-     * partitions entries per account instead of by URL alone.
-     */
-    private val varyByAuthorizationInterceptor = Interceptor { chain ->
+    // Vary: Authorization can persist the request token in HTTP cache metadata.
+    private val privateRequests = Interceptor { chain ->
         val request = chain.request()
-        val response = chain.proceed(request)
-        val needsVary = request.header("Authorization") != null &&
-            response.headers("Vary").none { it.contains("Authorization", ignoreCase = true) }
-        if (needsVary) {
-            response.newBuilder().addHeader("Vary", "Authorization").build()
+        if (request.header("Authorization") != null || request.header("Cookie") != null) {
+            chain.proceed(request.newBuilder().header("Cache-Control", "no-store").build())
         } else {
-            response
+            chain.proceed(request)
         }
     }
 
@@ -71,7 +64,7 @@ object OkHttpClientModule {
     ): OkHttpClient {
         val okHttpClientBuilder = OkHttpClient().newBuilder()
             .cache(cache)
-            .addNetworkInterceptor(varyByAuthorizationInterceptor)
+            .addInterceptor(privateRequests)
             .proxy(proxy)
             .connectTimeout(25, TimeUnit.SECONDS)
             .readTimeout(25, TimeUnit.SECONDS)
@@ -80,10 +73,7 @@ object OkHttpClientModule {
             .followRedirects(true)
             .followSslRedirects(true)
 
-        if (!BuildConfig.DEBUG) {
-            okHttpClientBuilder.certificatePinner(certificatePinner)
-        }
-
+        okHttpClientBuilder.certificatePinner(certificatePinner)
         return okHttpClientBuilder.build()
     }
 
@@ -138,11 +128,13 @@ object OkHttpClientModule {
     @Provides
     @Singleton
     fun providesCacheDir(@ApplicationContext context: Context): Cache {
-        val legacyCache = File(context.cacheDir, "http_cache")
-        if (legacyCache.exists()) legacyCache.deleteRecursively()
+        for (name in listOf("http_cache", "http_cache_v2")) {
+            val legacyCache = File(context.cacheDir, name)
+            if (legacyCache.exists()) legacyCache.deleteRecursively()
+        }
 
         return Cache(
-            directory = File(context.cacheDir, "http_cache_v2"),
+            directory = File(context.cacheDir, "http_cache_v3"),
             maxSize = 100L * 1024 * 1024
         )
     }

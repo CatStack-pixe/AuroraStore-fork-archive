@@ -21,7 +21,6 @@ path = [
     "POLICY.md",
     "updates.json",
     "app/schemas/**",
-    "app/testkey.jks",
     "app/src/main/**/*.png",
     "app/src/main/res/resources.properties",
     # Launcher icons for the debug/nightly variants; binary, cannot be annotated.

@@ -7,13 +7,18 @@ package com.aurora.store.util
 
 import java.util.Locale
 import javax.inject.Inject
+import okhttp3.FormBody
 import okhttp3.Headers.Companion.toHeaders
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import okhttp3.RequestBody.Companion.toRequestBody
 
-class AC2DMTask @Inject constructor(private val okHttpClient: OkHttpClient) {
+class AC2DMTask @Inject constructor(okHttpClient: OkHttpClient) {
+    private val tokenClient = okHttpClient.newBuilder()
+        .cache(null)
+        .followRedirects(false)
+        .build()
+
 
     @Throws(Exception::class)
     fun getAC2DMResponse(email: String, oAuthToken: String): Map<String, String> {
@@ -32,7 +37,9 @@ class AC2DMTask @Inject constructor(private val okHttpClient: OkHttpClient) {
         params["callerSig"] = "38918a453d07199354f8b19af05ec6562ced5788"
         params["droidguard_results"] = "null"
 
-        val body = params.map { "${it.key}=${it.value}" }.joinToString(separator = "&")
+        val body = FormBody.Builder().apply {
+            params.forEach { (key, value) -> add(key, value.toString()) }
+        }.build()
 
         val headers = mapOf(
             "app" to "com.google.android.gms",
@@ -44,10 +51,10 @@ class AC2DMTask @Inject constructor(private val okHttpClient: OkHttpClient) {
             url = TOKEN_AUTH_URL.toHttpUrl(),
             headers = headers,
             method = "POST",
-            body = body.toRequestBody()
+            body = body
         )
 
-        val response = okHttpClient.newCall(request).execute()
+        val response = tokenClient.newCall(request).execute()
 
         return response.use {
             if (it.isSuccessful) {
